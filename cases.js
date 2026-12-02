@@ -5,15 +5,15 @@
 
 const CASES = [
   {
-    id: "rafi-lomba",
+    id: "dzakiey-lomba",
     category: "Karya & Lomba",
-    title: "Video Latihan Lomba Rafi",
+    title: "Video Latihan Lomba Dzakiey",
     summary:
-      "Rafi mengunggah video latihan presentasi lomba poster. Awalnya hanya ejekan suara, lalu berkembang menjadi fitnah, stiker meme, akun anonim, hingga niat mundur.",
+      "Dzakiey mengunggah video latihan presentasi lomba poster. Awalnya hanya ejekan suara, lalu berkembang menjadi fitnah, stiker meme, akun anonim, hingga niat mundur.",
     post: {
-      author: "Rafi Pratama",
-      initials: "RP",
-      handle: "@rafi.8b",
+      author: "Dzakiey",
+      initials: "DZ",
+      handle: "@dzakiey.8b",
       time: "Baru saja • Komunitas Sekolah",
       badge: "Karya Siswa",
       text: "Latihan video presentasi buat lomba poster digital tingkat kota besok! Maaf masih agak kaku ngomong di depan kamera, semoga lancar ya teman-teman 🙏🎨",
@@ -27,16 +27,16 @@ const CASES = [
         topic: "Tahap 1: Cemoohan Awal",
         questionTitle: "Ejekan pertama mulai muncul di kolom komentar",
         context:
-          "Rafi baru saja mengunggah video latihan presentasinya. Belum lima menit, dua komentar mengejek penampilannya muncul dan mulai mendapat reaksi tawa.",
+          "Dzakiey baru saja mengunggah video latihan presentasinya. Belum lima menit, dua komentar mengejek penampilannya muncul dan mulai mendapat reaksi tawa.",
         teacherPrompt:
-          "Pertanyaan untuk kelas: \"Apakah komentar seperti 'muka tegang' atau 'ngakak' termasuk candaan biasa atau sudah mengarah ke perundungan? Bagaimana perasaan Rafi saat membacanya?\"",
+          "Pertanyaan untuk kelas: \"Apakah komentar seperti 'muka tegang' atau 'ngakak' termasuk candaan biasa atau sudah mengarah ke perundungan? Bagaimana perasaan Dzakiey saat membacanya?\"",
         stats: { likes: 14, comments: 3, moodLabel: "Suasana: Mulai Memanas", moodClass: "mood-warn" },
         comments: [
           {
             author: "Dika Pratama",
             initials: "DP",
             avatarClass: "avatar-bystander",
-            text: "Semangat Raf! Desain posternya keren, tinggal latihan intonasi aja biar makin mantap 👍",
+            text: "Semangat Jek! Desain posternya keren, tinggal latihan intonasi aja biar makin mantap 👍",
             reactions: "❤️ 4",
             isNew: false
           },
@@ -74,7 +74,7 @@ const CASES = [
               reactions: "😂 +5"
             },
             consequence:
-              "Pelaku merasa ejekannya diterima dan lucu. Rafi yang membaca komentar hanya melihat deretan tawa tanpa ada teman yang membela di momen kritis tersebut.",
+              "Pelaku merasa ejekannya diterima dan lucu. Dzakiey yang membaca komentar hanya melihat deretan tawa tanpa ada teman yang membela di momen kritis tersebut.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Harassment / Pelecehan)",
             cyberbullyingReason:
               "Merendahkan penampilan, suara, dan usaha seseorang di ruang publik digital bukan sekadar kritik karya, melainkan pelecehan (harassment). Kritik membangun membahas isi poster, bukan menyerang fisik atau mental pembuatnya.",
@@ -97,7 +97,7 @@ const CASES = [
               reactions: "😂 4"
             },
             consequence:
-              "Komentarmu membuat efek kerumunan (pile-on). Dua teman lain ikut menertawakan, dan Rafi langsung berhenti membalas komentar positif dari Dika.",
+              "Komentarmu membuat efek kerumunan (pile-on). Dua teman lain ikut menertawakan, dan Dzakiey langsung berhenti membalas komentar positif dari Dika.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Efek Kerumunan / Pile-On)",
             cyberbullyingReason:
               "Ikut menertawakan ejekan di media sosial memperbesar jumlah pelaku dan membuat korban merasa dikeroyok secara sosial. Di dunia digital, satu balasan 'wkwk' bisa terasa sangat menyakitkan karena dilihat banyak orang sekaligus.",
@@ -108,19 +108,19 @@ const CASES = [
             key: "bela",
             icon: "🛡️",
             label: "Bela Korban",
-            title: "Bela Rafi dengan komentar positif",
-            desc: "Menulis dukungan untuk karya Rafi dan mengingatkan agar komentar tetap sopan.",
+            title: "Bela Dzakiey dengan komentar positif",
+            desc: "Menulis dukungan untuk karya Dzakiey dan mengingatkan agar komentar tetap sopan.",
             impactLabel: "Melindungi & Menenangkan",
             impactTone: "safe",
             outcomeComment: {
               author: "Kamu (Siswa)",
               initials: "KM",
               avatarClass: "avatar-student",
-              text: "Wajar kok grogi saat latihan, aku aja belum tentu berani tampil. Tetap semangat Raf, postermu pesannya bagus!",
+              text: "Wajar kok grogi saat latihan, aku aja belum tentu berani tampil. Tetap semangat Dzakiey, postermu pesannya bagus!",
               reactions: "❤️ 7"
             },
             consequence:
-              "Komentarmu memecah dominasi ejekan. Beberapa siswa lain mulai berani menekan tombol suka pada dukunganmu, dan Rafi merasa tidak sendirian.",
+              "Komentarmu memecah dominasi ejekan. Beberapa siswa lain mulai berani menekan tombol suka pada dukunganmu, dan Dzakiey merasa tidak sendirian.",
             cyberbullyingTitle: "Kenapa Ejekan Awal Tetap Termasuk Cyberbullying?",
             cyberbullyingReason:
               "Menyerang rasa percaya diri seseorang dengan kata-kata merendahkan di kolom komentar publik termasuk bentuk pelecehan verbal digital (harassment). Dampaknya bertahan lama karena komentar tertulis bisa dibaca berulang kali.",
@@ -148,7 +148,7 @@ const CASES = [
             cyberbullyingReason:
               "Komentar yang mempermalukan orang lain secara terbuka termasuk pelecehan digital. Mengkritik karya berbeda dengan merendahkan pribadi seseorang di depan umum.",
             attitudeLesson:
-              "Sikapmu: Melaporkan sejak awal mencegah pelaku merasa bebas bertindak. Akan lebih kuat lagi jika dibarengi dukungan singkat untuk Rafi."
+              "Sikapmu: Melaporkan sejak awal mencegah pelaku merasa bebas bertindak. Akan lebih kuat lagi jika dibarengi dukungan singkat untuk Dzakiey."
           }
         ]
       },
@@ -157,7 +157,7 @@ const CASES = [
         topic: "Tahap 2: Penyebaran Fitnah",
         questionTitle: "Utas makin panas: muncul gosip dan ajakan mengucilkan",
         context:
-          "Beberapa menit kemudian, utas komentar tidak lagi hanya soal video. Akun lain mulai menyebar rumor tidak berdasar dan mengajak siswa lain menjauhi Rafi.",
+          "Beberapa menit kemudian, utas komentar tidak lagi hanya soal video. Akun lain mulai menyebar rumor tidak berdasar dan mengajak siswa lain menjauhi Dzakiey.",
         teacherPrompt:
           "Pertanyaan untuk kelas: \"Apa bedanya mengejek penampilan (Tahap 1) dengan menyebar gosip dan mengajak orang menjauhi korban (Tahap 2)?\"",
         stats: { likes: 16, comments: 7, moodLabel: "Suasana: Memanas & Mengucilkan", moodClass: "mood-hot" },
@@ -196,7 +196,7 @@ const CASES = [
               reactions: "👀 +8 melihat"
             },
             consequence:
-              "Kebohongan yang tidak dibantah di kolom komentar sering dianggap sebagai fakta oleh pembaca lain. Rafi mulai mendapat tatapan curiga dari teman seangkatannya.",
+              "Kebohongan yang tidak dibantah di kolom komentar sering dianggap sebagai fakta oleh pembaca lain. Dzakiey mulai mendapat tatapan curiga dari teman seangkatannya.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Denigration & Exclusion)",
             cyberbullyingReason:
               "Menyebarkan gosip atau tuduhan palsu untuk merusak reputasi seseorang disebut denigration (pencemaran nama baik), sedangkan mengajak orang lain menjauhi korban disebut exclusion (pengucilan sosial).",
@@ -219,7 +219,7 @@ const CASES = [
               reactions: "😮 6"
             },
             consequence:
-              "Tuduhan palsu langsung menyebar ke kelas lain. Jumlah penonton melonjak tajam dan banyak yang ikut menghakimi Rafi tanpa tahu kebenarannya.",
+              "Tuduhan palsu langsung menyebar ke kelas lain. Jumlah penonton melonjak tajam dan banyak yang ikut menghakimi Dzakiey tanpa tahu kebenarannya.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Denigration & Pengucilan Massal)",
             cyberbullyingReason:
               "Menandai (tag) orang lain pada komentar fitnah mempercepat penyebaran pencemaran nama baik (denigration) dan memperluas pengucilan (exclusion). Tanpa bukti, menyebarkan gosip di internet melukai kehormatan seseorang.",
@@ -231,18 +231,18 @@ const CASES = [
             icon: "🛡️",
             label: "Bela Korban",
             title: "Luruskan fakta & tolak pengucilan",
-            desc: "Menegaskan bahwa menuduh tanpa bukti itu tidak adil dan mendukung Rafi tetap berkarya.",
+            desc: "Menegaskan bahwa menuduh tanpa bukti itu tidak adil dan mendukung Dzakiey tetap berkarya.",
             impactLabel: "Melawan Fitnah dengan Fakta",
             impactTone: "safe",
             outcomeComment: {
               author: "Kamu (Siswa)",
               initials: "KM",
               avatarClass: "avatar-student",
-              text: "Jangan asal nuduh tanpa bukti dong. Kemarin aku lihat sendiri Rafi bikin posternya dari nol di lab sekolah. Nggak adil ngajak musuhan begini.",
+              text: "Jangan asal nuduh tanpa bukti dong. Kemarin aku lihat sendiri Dzakiey bikin posternya dari nol di lab sekolah. Nggak adil ngajak musuhan begini.",
               reactions: "❤️ 9"
             },
             consequence:
-              "Pembaca lain mulai ragu terhadap rumor yang disebar Aldi dan Nadia. Beberapa teman sekelas ikut mengonfirmasi bahwa Rafi memang mengerjakan karyanya sendiri.",
+              "Pembaca lain mulai ragu terhadap rumor yang disebar Aldi dan Nadia. Beberapa teman sekelas ikut mengonfirmasi bahwa Dzakiey memang mengerjakan karyanya sendiri.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Denigration & Exclusion)",
             cyberbullyingReason:
               "Tuduhan palsu untuk menjatuhkan nama baik (denigration) dan ajakan memboikot teman (exclusion) adalah bentuk cyberbullying yang sangat merusak karena mengancam hubungan sosial korban di sekolah nyata.",
@@ -277,9 +277,9 @@ const CASES = [
       {
         id: 3,
         topic: "Tahap 3: Meme & Ancaman",
-        questionTitle: "Pelaku membuat meme dari wajah Rafi dan mengancam menyebarkannya",
+        questionTitle: "Pelaku membuat meme dari wajah Dzakiey dan mengancam menyebarkannya",
         context:
-          "Situasi makin berbahaya. Tanpa izin, wajah Rafi di video di-screenshot menjadi stiker meme ejekan, disertai ancaman akan disebar ke grup angkatan dan diincar besok di sekolah.",
+          "Situasi makin berbahaya. Tanpa izin, wajah Dzakiey di video di-screenshot menjadi stiker meme ejekan, disertai ancaman akan disebar ke grup angkatan dan diincar besok di sekolah.",
         teacherPrompt:
           "Pertanyaan untuk kelas: \"Kenapa mengambil foto orang lalu menjadikannya stiker/meme tanpa izin untuk ditertawakan itu berbahaya, walau pelakunya bilang 'cuma stiker bercandaan'?\"",
         stats: { likes: 16, comments: 11, moodLabel: "Suasana: Berbahaya & Mengancam", moodClass: "mood-hot" },
@@ -314,7 +314,7 @@ const CASES = [
               author: "Situasi Utas (Kamu memilih diam)",
               initials: "•••",
               avatarClass: "avatar-bystander",
-              text: "Tidak ada peringatan sama sekali. Stiker wajah Rafi mulai beredar di salah satu grup chat kelas.",
+              text: "Tidak ada peringatan sama sekali. Stiker wajah Dzakiey mulai beredar di salah satu grup chat kelas.",
               reactions: "⚠️ Tersebar"
             },
             consequence:
@@ -341,7 +341,7 @@ const CASES = [
               reactions: "😂 3"
             },
             consequence:
-              "Permintaanmu mendorong Reno benar-benar menyebarkan stiker ejekan itu ke lebih banyak grup. Jejak digital wajah Rafi jadi sulit ditarik kembali.",
+              "Permintaanmu mendorong Reno benar-benar menyebarkan stiker ejekan itu ke lebih banyak grup. Jejak digital wajah Dzakiey jadi sulit ditarik kembali.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Penyebaran Konten Tanpa Izin)",
             cyberbullyingReason:
               "Menyimpan, meminta, dan meneruskan stiker atau meme yang mempermalukan teman termasuk memperpanjang siklus cyberbullying. Sekali gambar tersebar di grup chat, korban akan terus teringat rasa malunya.",
@@ -352,8 +352,8 @@ const CASES = [
             key: "bela",
             icon: "🛡️",
             label: "Bela Korban",
-            title: "Tegur keras soal izin privasi & temani Rafi",
-            desc: "Mengingatkan bahwa menyebar foto tanpa izin dan mengancam itu salah, lalu hubungi Rafi via DM.",
+            title: "Tegur keras soal izin privasi & temani Dzakiey",
+            desc: "Mengingatkan bahwa menyebar foto tanpa izin dan mengancam itu salah, lalu hubungi Dzakiey via DM.",
             impactLabel: "Perlindungan Nyata untuk Korban",
             impactTone: "safe",
             outcomeComment: {
@@ -364,7 +364,7 @@ const CASES = [
               reactions: "❤️ 8 • 👍 5"
             },
             consequence:
-              "Nada tegasmu membuat sebagian penonton sadar batas antara bercanda dan ancaman. Di pesan pribadi, Rafi berterima kasih karena merasa masih ada teman yang peduli padanya.",
+              "Nada tegasmu membuat sebagian penonton sadar batas antara bercanda dan ancaman. Di pesan pribadi, Dzakiey berterima kasih karena merasa masih ada teman yang peduli padanya.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Privasi & Intimidasi)",
             cyberbullyingReason:
               "Mengubah wajah seseorang menjadi meme penghinaan tanpa izin melanggar privasi, sementara mengancam akan mempermalukan di kelas adalah bentuk intimidasi (cyberthreats).",
@@ -387,7 +387,7 @@ const CASES = [
               reactions: "🛡️ Ditindaklanjuti"
             },
             consequence:
-              "Guru BK segera mengetahui adanya ancaman yang menyasar Rafi besok di sekolah. Tindakan pencegahan dapat dilakukan sebelum perundungan fisik/verbal di kelas terjadi.",
+              "Guru BK segera mengetahui adanya ancaman yang menyasar Dzakiey besok di sekolah. Tindakan pencegahan dapat dilakukan sebelum perundungan fisik/verbal di kelas terjadi.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Ancaman & Pelanggaran Privasi)",
             cyberbullyingReason:
               "Mengancam korban dan menyebarkan gambar memalukan tanpa izin adalah perundungan tingkat lanjut yang berdampak langsung pada rasa aman siswa di sekolah.",
@@ -399,9 +399,9 @@ const CASES = [
       {
         id: 4,
         topic: "Tahap 4: Akun Anonim & Chat Pribadi",
-        questionTitle: "Akun anonim ikut membocorkan tangkapan layar curhatan pribadi Rafi",
+        questionTitle: "Akun anonim ikut membocorkan tangkapan layar curhatan pribadi Dzakiey",
         context:
-          "Tiba-tiba muncul akun anonim yang menyebar tangkapan layar pesan pribadi saat Rafi pernah bercerita soal rasa gugupnya, membuat publik ikut menertawakan sisi rentannya.",
+          "Tiba-tiba muncul akun anonim yang menyebar tangkapan layar pesan pribadi saat Dzakiey pernah bercerita soal rasa gugupnya, membuat publik ikut menertawakan sisi rentannya.",
         teacherPrompt:
           "Pertanyaan untuk kelas: \"Mengapa membocorkan chat pribadi orang lain ke ruang publik (outing) sangat melukai kepercayaan? Apa bahayanya saat pelaku bersembunyi di balik akun anonim?\"",
         stats: { likes: 17, comments: 14, moodLabel: "Suasana: Pelanggaran Privasi Berat", moodClass: "mood-hot" },
@@ -428,11 +428,11 @@ const CASES = [
               author: "Situasi Utas (Kamu memilih diam)",
               initials: "•••",
               avatarClass: "avatar-bystander",
-              text: "Tangkapan layar chat pribadi Rafi terus dibaca ratusan akun tanpa ada yang mengingatkan bahwa itu melanggar privasi.",
+              text: "Tangkapan layar chat pribadi Dzakiey terus dibaca ratusan akun tanpa ada yang mengingatkan bahwa itu melanggar privasi.",
               reactions: "👀 +20 melihat"
             },
             consequence:
-              "Rafi merasa dikhianati sekaligus malu karena pesan pribadinya menjadi bahan tontonan umum. Akun anonim merasa aman karena tidak ada perlawanan.",
+              "Dzakiey merasa dikhianati sekaligus malu karena pesan pribadinya menjadi bahan tontonan umum. Akun anonim merasa aman karena tidak ada perlawanan.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Outing & Anonimitas)",
             cyberbullyingReason:
               "Menyebarkan percakapan atau rahasia pribadi seseorang ke publik tanpa izin disebut outing. Pelaku sering memakai akun anonim agar merasa bebas menyakiti tanpa tanggung jawab.",
@@ -444,7 +444,7 @@ const CASES = [
             icon: "😏",
             label: "Ikut Nimbrung",
             title: "Simpan & komentari isi chat pribadinya",
-            desc: "Ikut mengomentari rasa gugup Rafi di chat pribadi yang dibocorkan itu.",
+            desc: "Ikut mengomentari rasa gugup Dzakiey di chat pribadi yang dibocorkan itu.",
             impactLabel: "Memperdalam Rasa Malu Korban",
             impactTone: "danger",
             outcomeComment: {
@@ -455,7 +455,7 @@ const CASES = [
               reactions: "😂 5"
             },
             consequence:
-              "Komentarmu membuat pembahasan chat pribadi makin ramai. Rafi kehilangan kepercayaan pada teman-temannya dan menutup diri.",
+              "Komentarmu membuat pembahasan chat pribadi makin ramai. Dzakiey kehilangan kepercayaan pada teman-temannya dan menutup diri.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Outing / Penyebaran Rahasia)",
             cyberbullyingReason:
               "Ikut mengonsumsi dan menertawakan bocoran chat pribadi orang lain memperparah dampak outing dan menghancurkan rasa percaya diri korban.",
@@ -513,16 +513,16 @@ const CASES = [
       {
         id: 5,
         topic: "Tahap 5: Titik Kritis & Pemulihan",
-        questionTitle: "Rafi muncul di kolom komentar dan berniat mundur dari lomba",
+        questionTitle: "Dzakiey muncul di kolom komentar dan berniat mundur dari lomba",
         context:
-          "Tekanan beruntun membuat Rafi terpukul. Ia menulis komentar perpisahan dengan nada menyalahkan diri sendiri. Ini adalah momen penentuan akhir cerita.",
+          "Tekanan beruntun membuat Dzakiey terpukul. Ia menulis komentar perpisahan dengan nada menyalahkan diri sendiri. Ini adalah momen penentuan akhir cerita.",
         teacherPrompt:
-          "Pertanyaan untuk kelas: \"Perhatikan kalimat Rafi: ia jadi menyalahkan dirinya sendiri. Mengapa korban cyberbullying sering merasa malu dan ingin mundur? Apa yang paling ia butuhkan sekarang?\"",
+          "Pertanyaan untuk kelas: \"Perhatikan kalimat Dzakiey: ia jadi menyalahkan dirinya sendiri. Mengapa korban cyberbullying sering merasa malu dan ingin mundur? Apa yang paling ia butuhkan sekarang?\"",
         stats: { likes: 15, comments: 16, moodLabel: "Suasana: Kritis — Korban Tertekan", moodClass: "mood-hot" },
         comments: [
           {
-            author: "Rafi Pratama",
-            initials: "RP",
+            author: "Dzakiey Pratama",
+            initials: "DP",
             avatarClass: "avatar-victim",
             text: "Maaf kalau videoku bikin malu kelas dan ganggu kalian. Posternya nanti aku hapus aja, kayaknya aku mundur dari lomba besok...",
             reactions: "😢 4",
@@ -535,18 +535,18 @@ const CASES = [
             icon: "😶",
             label: "Diamkan",
             title: "Tutup aplikasi tanpa merespons",
-            desc: "Merasa kasihan dalam hati, tetapi memilih tidak mengirim pesan apa pun ke Rafi.",
+            desc: "Merasa kasihan dalam hati, tetapi memilih tidak mengirim pesan apa pun ke Dzakiey.",
             impactLabel: "Korban Mundur dalam Kesendirian",
             impactTone: "neutral",
             outcomeComment: {
               author: "Status Postingan",
               initials: "•••",
               avatarClass: "avatar-bystander",
-              text: "10 menit kemudian, Rafi menghapus postingan video latihannya dan keluar dari grup persiapan lomba.",
+              text: "10 menit kemudian, Dzakiey menghapus postingan video latihannya dan keluar dari grup persiapan lomba.",
               reactions: "Postingan dihapus"
             },
             consequence:
-              "Rafi merasa seluruh kelas setuju dengan para perundung. Ia kehilangan kesempatan mengikuti lomba yang sudah ia persiapkan dengan kerja keras.",
+              "Dzakiey merasa seluruh kelas setuju dengan para perundung. Ia kehilangan kesempatan mengikuti lomba yang sudah ia persiapkan dengan kerja keras.",
             cyberbullyingTitle: "Dampak Akhir Cyberbullying: Penarikan Diri & Hilangnya Rasa Percaya Diri",
             cyberbullyingReason:
               "Cyberbullying sering membuat korban menarik diri dari aktivitas positif, merasa tidak berharga, bahkan enggan masuk sekolah karena rasa malu yang ditimbulkan ruang publik digital.",
@@ -558,7 +558,7 @@ const CASES = [
             icon: "😏",
             label: "Ikut Nimbrung",
             title: "Balas sinis 'Ya bagus deh kalau sadar diri'",
-            desc: "Menulis komentar yang seolah membenarkan keputusan Rafi untuk mundur.",
+            desc: "Menulis komentar yang seolah membenarkan keputusan Dzakiey untuk mundur.",
             impactLabel: "Luka Psikologis Mendalam",
             impactTone: "danger",
             outcomeComment: {
@@ -569,7 +569,7 @@ const CASES = [
               reactions: "💔"
             },
             consequence:
-              "Rafi langsung menonaktifkan akunnya. Kalimat penutup yang menyakitkan itu memperkuat keyakinannya bahwa dirinya memang tidak pantas tampil.",
+              "Dzakiey langsung menonaktifkan akunnya. Kalimat penutup yang menyakitkan itu memperkuat keyakinannya bahwa dirinya memang tidak pantas tampil.",
             cyberbullyingTitle: "Dampak Akhir Cyberbullying: Trauma Sosial & Penurunan Mental",
             cyberbullyingReason:
               "Menyalahkan korban (victim blaming) saat ia sudah tertekan memperberat beban psikologisnya. Korban bisa mengalami kecemasan berkepanjangan dan takut bersosialisasi.",
@@ -580,42 +580,42 @@ const CASES = [
             key: "bela",
             icon: "🛡️",
             label: "Bela Korban",
-            title: "Kuatkan Rafi & ajak teman lain memberi dukungan",
-            desc: "Meminta Rafi jangan hapus postingan, menegaskan ia tidak bersalah, dan tetap maju lomba.",
+            title: "Kuatkan Dzakiey & ajak teman lain memberi dukungan",
+            desc: "Meminta Dzakiey jangan hapus postingan, menegaskan ia tidak bersalah, dan tetap maju lomba.",
             impactLabel: "Memulihkan Kepercayaan Diri",
             impactTone: "safe",
             outcomeComment: {
               author: "Kamu (Siswa)",
               initials: "KM",
               avatarClass: "avatar-student",
-              text: "Jangan mundur Raf! Kamu nggak salah apa-apa. Yang salah itu komentar jahatnya. Besok aku dan teman-teman dukung kamu pas lomba!",
+              text: "Jangan mundur Jek! Kamu nggak salah apa-apa. Yang salah itu komentar jahatnya. Besok aku dan teman-teman dukung kamu pas lomba!",
               reactions: "❤️ 15"
             },
             consequence:
-              "Komentar dukungan mulai membanjiri utas. Rafi mengurungkan niatnya menghapus karya dan membalas dengan ucapan terima kasih yang lega.",
+              "Komentar dukungan mulai membanjiri utas. Dzakiey mengurungkan niatnya menghapus karya dan membalas dengan ucapan terima kasih yang lega.",
             cyberbullyingTitle: "Bagaimana Dukungan Menghentikan Efek Cyberbullying?",
             cyberbullyingReason:
               "Penelitian literasi digital menunjukkan bahwa dukungan satu atau dua teman sebaya sudah cukup untuk menurunkan rasa terisolasi korban dan memutus dominasi pelaku.",
             attitudeLesson:
-              "Sikapmu: Kehadiranmu sebagai teman yang membela mengembalikan keberanian Rafi untuk tetap berkarya."
+              "Sikapmu: Kehadiranmu sebagai teman yang membela mengembalikan keberanian Dzakiey untuk tetap berkarya."
           },
           {
             key: "laporkan",
             icon: "🚩",
             label: "Laporkan",
-            title: "Hubungi Rafi secara pribadi & dampingi lapor ke Guru BK",
-            desc: "Mengajak Rafi menyimpan semua bukti lalu mendampinginya melapor ke wali kelas/BK.",
+            title: "Hubungi Dzakiey secara pribadi & dampingi lapor ke Guru BK",
+            desc: "Mengajak Dzakiey menyimpan semua bukti lalu mendampinginya melapor ke wali kelas/BK.",
             impactLabel: "Pemulihan & Penyelesaian Tuntas",
             impactTone: "report",
             outcomeComment: {
               author: "Tindak Lanjut Sekolah",
               initials: "⚙️",
               avatarClass: "avatar-system",
-              text: "Kamu mendampingi Rafi menyerahkan bukti tangkapan layar ke Guru BK. Pelaku dipanggil untuk pembinaan dan postingan negatif diturunkan.",
+              text: "Kamu mendampingi Dzakiey menyerahkan bukti tangkapan layar ke Guru BK. Pelaku dipanggil untuk pembinaan dan postingan negatif diturunkan.",
               reactions: "🛡️ Kasus Ditangani"
             },
             consequence:
-              "Masalah tidak berhenti sebagai drama media sosial. Guru BK memberikan pendampingan bagi Rafi dan pembinaan tegas bagi pelaku agar tidak terulang.",
+              "Masalah tidak berhenti sebagai drama media sosial. Guru BK memberikan pendampingan bagi Dzakiey dan pembinaan tegas bagi pelaku agar tidak terulang.",
             cyberbullyingTitle: "Mengapa Pendampingan & Pelaporan Itu Kunci?",
             cyberbullyingReason:
               "Korban cyberbullying sering takut melapor sendirian karena khawatir tidak dipercaya atau dianggap 'baper'. Pendampingan teman membuat korban berani mencari bantuan resmi.",
@@ -1238,18 +1238,18 @@ const CASES = [
   },
 
   /* ========================================================================
-   * KASUS 3: GAME & KOMUNITAS — DRAMA TURNAMEN E-SPORT DIMAS
+   * KASUS 3: GAME & KOMUNITAS — DRAMA TURNAMEN E-SPORT FURQAN
    * ======================================================================== */
   {
-    id: "dimas-esport",
+    id: "furqan-esport",
     category: "Game & Komunitas",
-    title: "Kekalahan Turnamen E-Sport Dimas",
+    title: "Kekalahan Turnamen E-Sport Furqan",
     summary:
-      "Dimas mengunggah permintaan maaf usai tim kelasnya kalah tipis di turnamen game sekolah. Komentar berubah menjadi makian kasar, pengucilan mabar, penyebaran data, dan akun parodi.",
+      "Furqan mengunggah permintaan maaf usai tim kelasnya kalah tipis di turnamen game sekolah. Komentar berubah menjadi makian kasar, pengucilan mabar, penyebaran data, dan akun parodi.",
     post: {
-      author: "Dimas Saputra",
-      initials: "DS",
-      handle: "@dimas.8c",
+      author: "Furqan",
+      initials: "F",
+      handle: "@furqan.8c",
       time: "30 menit lalu • Grup Komunitas Game Sekolah",
       badge: "Turnamen Kelas",
       text: "GGWP buat pertandingan final tadi! Maaf banget teman-teman 8C di ronde terakhir aku kurang maksimal, jadi kalah tipis. Makasih buat dukungannya 🎮🙏",
@@ -1261,9 +1261,9 @@ const CASES = [
       {
         id: 1,
         topic: "Tahap 1: Caci Maki & Menyalahkan",
-        questionTitle: "Komentar kasar menyalahkan Dimas sebagai 'beban tim'",
+        questionTitle: "Komentar kasar menyalahkan Furqan sebagai 'beban tim'",
         context:
-          "Meski Dimas sudah meminta maaf dengan sopan, beberapa siswa justru melampiaskan kekesalan dengan kata-kata kasar di kolom komentar.",
+          "Meski Furqan sudah meminta maaf dengan sopan, beberapa siswa justru melampiaskan kekesalan dengan kata-kata kasar di kolom komentar.",
         teacherPrompt:
           "Pertanyaan untuk kelas: \"Apakah kalah dalam sebuah game atau lomba membuat seseorang pantas dimaki 'beban' atau 'tolol' di kolom komentar? Apa bedanya evaluasi main dengan perundungan?\"",
         stats: { likes: 12, comments: 4, moodLabel: "Suasana: Emosi & Menyalahkan", moodClass: "mood-warn" },
@@ -1302,7 +1302,7 @@ const CASES = [
               reactions: "🤬 Makin kasar"
             },
             consequence:
-              "Budaya 'toxic' dianggap wajar. Dimas terdiam melihat namanya disalahkan atas kekalahan satu tim.",
+              "Budaya 'toxic' dianggap wajar. Furqan terdiam melihat namanya disalahkan atas kekalahan satu tim.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Flaming / Makian Kasar)",
             cyberbullyingReason:
               "Menyerang seseorang dengan umpatan dan kata-kata kasar secara daring disebut flaming. Meskipun sering terjadi di komunitas game, umpatan yang menyasar pribadi tetap termasuk cyberbullying.",
@@ -1313,7 +1313,7 @@ const CASES = [
             key: "nimbrung",
             icon: "😏",
             label: "Ikut Nimbrung",
-            title: "Ikut menyalahkan kesalahan Dimas",
+            title: "Ikut menyalahkan kesalahan Furqan",
             desc: "Menulis komentar 'Iya sih pas menit akhir blunder parah banget, kesel liatnya'.",
             impactLabel: "Mengeroyok Satu Pemain",
             impactTone: "danger",
@@ -1344,11 +1344,11 @@ const CASES = [
               author: "Kamu (Siswa)",
               initials: "KM",
               avatarClass: "avatar-student",
-              text: "Namanya pertandingan tim, menang kalah bareng-bareng! Dimas udah berjuang sampai final, nggak usah pakai kata kasar gitu.",
+              text: "Namanya pertandingan tim, menang kalah bareng-bareng! Furqan udah berjuang sampai final, nggak usah pakai kata kasar gitu.",
               reactions: "❤️ 9"
             },
             consequence:
-              "Beberapa anggota tim lainnya ikut menguatkan Dimas dan mengingatkan agar tetap menjunjung sportivitas classmeeting.",
+              "Beberapa anggota tim lainnya ikut menguatkan Furqan dan mengingatkan agar tetap menjunjung sportivitas classmeeting.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Flaming)",
             cyberbullyingReason:
               "Menggunakan kata-kata kasar dan menghina kecerdasan pemain di depan publik adalah flaming yang merusak mental korban.",
@@ -1383,9 +1383,9 @@ const CASES = [
       {
         id: 2,
         topic: "Tahap 2: Pengucilan dari Komunitas",
-        questionTitle: "Ajakan memblokir Dimas dan melarangnya ikut bermain lagi",
+        questionTitle: "Ajakan memblokir Furqan dan melarangnya ikut bermain lagi",
         context:
-          "Pelaku mulai mengajak siswa lain untuk mengeluarkan Dimas dari grup main bersama (mabar) dan melarangnya ikut kegiatan kelas.",
+          "Pelaku mulai mengajak siswa lain untuk mengeluarkan Furqan dari grup main bersama (mabar) dan melarangnya ikut kegiatan kelas.",
         teacherPrompt:
           "Pertanyaan untuk kelas: \"Bagaimana dampak pengucilan dari grup hobi atau pertemanan (exclusion) bagi seorang siswa di sekolah?\"",
         stats: { likes: 13, comments: 7, moodLabel: "Suasana: Pengucilan Komunitas", moodClass: "mood-hot" },
@@ -1406,17 +1406,17 @@ const CASES = [
             label: "Diamkan",
             title: "Diamkan saja meski kamu juga ada di grup mabar",
             desc: "Memilih tidak membantah ajakan Bagas supaya posisimu di tim tetap aman.",
-            impactLabel: "Dimas Dikeluarkan dari Grup",
+            impactLabel: "Furqan Dikeluarkan dari Grup",
             impactTone: "neutral",
             outcomeComment: {
               author: "Situasi Grup",
               initials: "•••",
               avatarClass: "avatar-bystander",
-              text: "Tidak ada yang menolak ajakan Bagas. Dimas pun benar-benar dikeluarkan dari grup chat komunitas kelas.",
+              text: "Tidak ada yang menolak ajakan Bagas. Furqan pun benar-benar dikeluarkan dari grup chat komunitas kelas.",
               reactions: "🚪 Dikeluarkan"
             },
             consequence:
-              "Dimas kehilangan lingkaran pertemanan hobinya dan mulai merasa dijauhi saat jam istirahat.",
+              "Furqan kehilangan lingkaran pertemanan hobinya dan mulai merasa dijauhi saat jam istirahat.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Exclusion / Pengucilan)",
             cyberbullyingReason:
               "Mengajak orang lain mengeluarkan seseorang dari grup daring untuk menghukumnya secara sosial adalah bentuk exclusion (pengucilan).",
@@ -1427,7 +1427,7 @@ const CASES = [
             key: "nimbrung",
             icon: "😏",
             label: "Ikut Nimbrung",
-            title: "Setuju untuk mengeluarkan Dimas dari grup",
+            title: "Setuju untuk mengeluarkan Furqan dari grup",
             desc: "Membalas 'Iya kick aja sementara biar belajar dulu'.",
             impactLabel: "Ikut Mengucilkan Teman",
             impactTone: "danger",
@@ -1439,7 +1439,7 @@ const CASES = [
               reactions: "👍 4"
             },
             consequence:
-              "Keputusan mengucilkan Dimas tampak mendapat persetujuan mayoritas, sehingga Dimas merasa benar-benar tidak diterima.",
+              "Keputusan mengucilkan Furqan tampak mendapat persetujuan mayoritas, sehingga Furqan merasa benar-benar tidak diterima.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Exclusion)",
             cyberbullyingReason:
               "Menyingkirkan teman dari pergaulan kelas hanya karena hasil permainan melanggar prinsip pertemanan inklusif dan termasuk perundungan sosial.",
@@ -1462,7 +1462,7 @@ const CASES = [
               reactions: "❤️ 10"
             },
             consequence:
-              "Teman-teman lain sepakat untuk tidak mengeluarkan Dimas dan mengingatkan Bagas agar tidak berlebihan.",
+              "Teman-teman lain sepakat untuk tidak mengeluarkan Furqan dan mengingatkan Bagas agar tidak berlebihan.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Exclusion)",
             cyberbullyingReason:
               "Menggunakan pengaruh di grup chat untuk memboikot seorang teman adalah pengucilan digital yang berdampak pada relasi sosial sehari-hari.",
@@ -1485,7 +1485,7 @@ const CASES = [
               reactions: "🛡️ Dicegah"
             },
             consequence:
-              "Aksi mengeluarkan Dimas dibatalkan dan pengurus kelas menegaskan aturan anti-perundungan di semua grup kelas.",
+              "Aksi mengeluarkan Furqan dibatalkan dan pengurus kelas menegaskan aturan anti-perundungan di semua grup kelas.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying?",
             cyberbullyingReason:
               "Pemboikotan teman di grup yang membawa nama kelas termasuk perundungan sosial yang perlu ditangani pengurus kelas atau guru.",
@@ -1499,7 +1499,7 @@ const CASES = [
         topic: "Tahap 3: Ajakan Serbu Akun (Brigading)",
         questionTitle: "Pelaku menyebar akun pribadi & mengajak siswa lain menyerang DM",
         context:
-          "Bagas membagikan tangkapan layar profil akun pribadi Dimas beserta info kelasnya, lalu mengajak orang lain mengirim pesan teror ke DM Dimas.",
+          "Bagas membagikan tangkapan layar profil akun pribadi Furqan beserta info kelasnya, lalu mengajak orang lain mengirim pesan teror ke DM Furqan.",
         teacherPrompt:
           "Pertanyaan untuk kelas: \"Mengapa mengajak orang lain beramai-ramai membanjiri DM seseorang (brigading/raid) sangat berbahaya bagi korban?\"",
         stats: { likes: 14, comments: 10, moodLabel: "Suasana: Ajakan Serangan Massal", moodClass: "mood-hot" },
@@ -1508,7 +1508,7 @@ const CASES = [
             author: "Kevin_G",
             initials: "KG",
             avatarClass: "avatar-bully2",
-            text: "Nih akun pribadinya @dimas.saputra_08 kelas 8C! Serbu aja DM-nya rame-rame biar kapok nggak usah main lagi 🔥",
+            text: "Nih akun pribadinya @furqan.muslim_09 kelas 9A! Serbu aja DM-nya rame-rame biar kapok nggak usah main lagi 🔥",
             reactions: "🔥 5 • 😮 4",
             isNew: true
           }
@@ -1526,11 +1526,11 @@ const CASES = [
               author: "Situasi Utas (Kamu memilih diam)",
               initials: "•••",
               avatarClass: "avatar-bystander",
-              text: "Puluhan pesan kasar mulai masuk ke DM Dimas dari akun-akun yang bahkan tidak ia kenal.",
+              text: "Puluhan pesan kasar mulai masuk ke DM Furqan dari akun-akun yang bahkan tidak ia kenal.",
               reactions: "📩 25+ DM Kasar"
             },
             consequence:
-              "Dimas kewalahan menerima teror pesan tanpa henti di ponselnya sepanjang malam.",
+              "Furqan kewalahan menerima teror pesan tanpa henti di ponselnya sepanjang malam.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Cyberstalking & Brigading)",
             cyberbullyingReason:
               "Mengajak massa untuk menyerang akun pribadi korban (brigading) dan membocorkan identitas kelas/akunnya termasuk pelecehan terorganisir dan intimidasi serius.",
@@ -1541,8 +1541,8 @@ const CASES = [
             key: "nimbrung",
             icon: "😏",
             label: "Ikut Nimbrung",
-            title: "Ikut mengirim pesan sindiran ke DM Dimas",
-            desc: "Ikut mengirim stiker atau kata sindiran ke DM pribadi Dimas.",
+            title: "Ikut mengirim pesan sindiran ke DM Furqan",
+            desc: "Ikut mengirim stiker atau kata sindiran ke DM pribadi Furqan.",
             impactLabel: "Terlibat Teror Digital",
             impactTone: "danger",
             outcomeComment: {
@@ -1553,7 +1553,7 @@ const CASES = [
               reactions: "📩 Terkirim"
             },
             consequence:
-              "Pesanmu menjadi bagian dari puluhan notifikasi menyakitkan yang membuat Dimas ketakutan membuka ponselnya.",
+              "Pesanmu menjadi bagian dari puluhan notifikasi menyakitkan yang membuat Furqan ketakutan membuka ponselnya.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Harassment Massal)",
             cyberbullyingReason:
               "Mengirim pesan mengejek ke ruang pribadi (DM) secara beramai-ramai menyebabkan rasa terancam dan cemas berat pada korban.",
@@ -1564,19 +1564,19 @@ const CASES = [
             key: "bela",
             icon: "🛡️",
             label: "Bela Korban",
-            title: "Tegur ajakan serbu akun & sarankan Dimas batasi DM",
-            desc: "Menolak ajakan brigading di komentar dan mengingatkan Dimas mengaktifkan privasi akun.",
+            title: "Tegur ajakan serbu akun & sarankan Furqan batasi DM",
+            desc: "Menolak ajakan brigading di komentar dan mengingatkan Furqan mengaktifkan privasi akun.",
             impactLabel: "Melindungi Ruang Pribadi Korban",
             impactTone: "safe",
             outcomeComment: {
               author: "Kamu (Siswa)",
               initials: "KM",
               avatarClass: "avatar-student",
-              text: "Hentikan! Ngajak orang nyerbu DM pribadi itu perundungan berat, bukan urusan game lagi. Dimas, matiin dulu komentar & DM dari orang asing ya.",
+              text: "Hentikan! Ngajak orang nyerbu DM pribadi itu perundungan berat, bukan urusan game lagi. Furqan, matiin dulu komentar & DM dari orang asing ya.",
               reactions: "❤️ 11"
             },
             consequence:
-              "Beberapa pembaca mengurungkan niat mengirim DM, dan Dimas langsung membatasi pesan masuk atas saranmu.",
+              "Beberapa pembaca mengurungkan niat mengirim DM, dan Furqan langsung membatasi pesan masuk atas saranmu.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Brigading & Doxing Ringan)",
             cyberbullyingReason:
               "Membagikan informasi target untuk diserang bersama-sama di internet termasuk pelanggaran serius terhadap keamanan digital.",
@@ -1599,7 +1599,7 @@ const CASES = [
               reactions: "🛡️ Komentar Dihapus"
             },
             consequence:
-              "Komentar Kevin dihapus sehingga akun Dimas berhenti diserbu penonton baru.",
+              "Komentar Kevin dihapus sehingga akun Furqan berhenti diserbu penonton baru.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying?",
             cyberbullyingReason:
               "Ajakan menyerang atau mengganggu akun pribadi orang lain secara massal dilarang keras oleh platform media sosial maupun tata tertib sekolah.",
@@ -1611,16 +1611,16 @@ const CASES = [
       {
         id: 4,
         topic: "Tahap 4: Akun Parodi / Palsu",
-        questionTitle: "Muncul akun palsu memakai foto Dimas untuk mengejeknya",
+        questionTitle: "Muncul akun palsu memakai foto Furqan untuk mengejeknya",
         context:
-          "Seseorang membuat akun tiruan bernama @dimas_beban dengan foto wajah Dimas dan menuliskan komentar-komentar memalukan seolah-olah itu dirinya.",
+          "Seseorang membuat akun tiruan bernama @furqan_muslim dengan foto wajah Furqan dan menuliskan komentar-komentar memalukan seolah-olah itu dirinya.",
         teacherPrompt:
           "Pertanyaan untuk kelas: \"Kenapa membuat akun palsu/parodi dengan nama dan foto teman untuk memalukannya (impersonation) sangat berbahaya?\"",
         stats: { likes: 15, comments: 14, moodLabel: "Suasana: Peniruan Identitas (Impersonation)", moodClass: "mood-hot" },
         comments: [
           {
-            author: "Dimas_Beban8C",
-            initials: "DB",
+            author: "Furqan_Muslim",
+            initials: "FM",
             avatarClass: "avatar-bully1",
             text: "Halo semuanya, aku emang noob banget nih nggak pantes main game lagi, tolong ajarin dong wkwk 🤡",
             reactions: "😂 8",
@@ -1640,11 +1640,11 @@ const CASES = [
               author: "Situasi Utas (Kamu memilih diam)",
               initials: "•••",
               avatarClass: "avatar-bystander",
-              text: "Akun palsu mulai mengirim komentar aneh di postingan guru dan siswa lain memakai wajah Dimas.",
+              text: "Akun palsu mulai mengirim komentar aneh di postingan guru dan siswa lain memakai wajah Furqan.",
               reactions: "⚠️ Salah paham"
             },
             consequence:
-              "Orang lain yang tidak tahu mengira komentar memalukan itu benar-benar ditulis oleh Dimas asli.",
+              "Orang lain yang tidak tahu mengira komentar memalukan itu benar-benar ditulis oleh Furqan asli.",
             cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Impersonation / Peniruan Akun)",
             cyberbullyingReason:
               "Membuat akun palsu menggunakan identitas dan foto orang lain untuk merusak nama baiknya disebut impersonation. Ini melanggar hukum privasi dan pedoman platform.",
@@ -1679,7 +1679,7 @@ const CASES = [
             icon: "🛡️",
             label: "Bela Korban",
             title: "Klarifikasi bahwa itu akun palsu & ajak orang jangan percaya",
-            desc: "Mengingatkan di kolom komentar bahwa akun @Dimas_Beban adalah akun palsu peniru identitas.",
+            desc: "Mengingatkan di kolom komentar bahwa akun @Furqan_Beban adalah akun palsu peniru identitas.",
             impactLabel: "Meluruskan Identitas Korban",
             impactTone: "safe",
             outcomeComment: {
@@ -1701,7 +1701,7 @@ const CASES = [
             key: "laporkan",
             icon: "🚩",
             label: "Laporkan",
-            title: "Laporkan akun tiruan (Impersonation) & beri bukti ke Dimas",
+            title: "Laporkan akun tiruan (Impersonation) & beri bukti ke Furqan",
             desc: "Memilih kategori laporan 'Peniruan Identitas' pada platform agar akun segera diblokir.",
             impactLabel: "Penghapusan Akun Tiruan",
             impactTone: "report",
@@ -1709,7 +1709,7 @@ const CASES = [
               author: "Sistem Keamanan Platform",
               initials: "⚙️",
               avatarClass: "avatar-system",
-              text: "Akun tiruan @Dimas_Beban8C dinonaktifkan karena melanggar kebijakan peniruan identitas.",
+              text: "Akun tiruan @Furqan_Beban8C dinonaktifkan karena melanggar kebijakan peniruan identitas.",
               reactions: "🛡️ Akun Dibekukan"
             },
             consequence:
@@ -1725,16 +1725,16 @@ const CASES = [
       {
         id: 5,
         topic: "Tahap 5: Titik Kritis & Pemulihan",
-        questionTitle: "Dimas menyalahkan diri sendiri dan ingin menarik diri dari kelas",
+        questionTitle: "Furqan menyalahkan diri sendiri dan ingin menarik diri dari kelas",
         context:
-          "Setelah dimaki, dikucilkan dari grup, diserbu DM, dan ditiru akun palsu, Dimas menulis komentar penutup penuh penyesalan dan berniat menjauhi teman-temannya.",
+          "Setelah dimaki, dikucilkan dari grup, diserbu DM, dan ditiru akun palsu, Furqan menulis komentar penutup penuh penyesalan dan berniat menjauhi teman-temannya.",
         teacherPrompt:
           "Pertanyaan untuk kelas: \"Apakah kekalahan di turnamen sekolah layak dibayar dengan rusaknya pertemanan? Bagaimana cara kita memperbaiki suasana kelas setelah kejadian ini?\"",
         stats: { likes: 13, comments: 17, moodLabel: "Suasana: Kritis — Korban Terpukul", moodClass: "mood-hot" },
         comments: [
           {
-            author: "Dimas Saputra",
-            initials: "DS",
+            author: "Furqan Mubarak",
+            initials: "FM",
             avatarClass: "avatar-victim",
             text: "Sekali lagi maaf ya semuanya, mungkin aku memang nggak cocok gabung di kegiatan kelas 8C. Mulai besok aku nggak ikut kumpul-kumpul lagi...",
             reactions: "😢 5",
@@ -1754,11 +1754,11 @@ const CASES = [
               author: "Situasi Kelas",
               initials: "•••",
               avatarClass: "avatar-bystander",
-              text: "Keesokan harinya di kelas, Dimas duduk menyendiri dan menolak diajak kerja kelompok.",
+              text: "Keesokan harinya di kelas, Furqan duduk menyendiri dan menolak diajak kerja kelompok.",
               reactions: "Menarik diri"
             },
             consequence:
-              "Luka dari komentar tidak hilang begitu saja. Dimas merasa tidak lagi diterima di kelasnya sendiri.",
+              "Luka dari komentar tidak hilang begitu saja. Furqan merasa tidak lagi diterima di kelasnya sendiri.",
             cyberbullyingTitle: "Dampak Akhir Cyberbullying: Isolasi di Sekolah Nyata",
             cyberbullyingReason:
               "Perundungan yang berawal dari game sering berlanjut menjadi canggung dan terisolasi saat bertemu langsung di kelas.",
@@ -1770,7 +1770,7 @@ const CASES = [
             icon: "😏",
             label: "Ikut Nimbrung",
             title: "Balas 'Yaudah sih emang salah lu sendiri'",
-            desc: "Tetap menyalahkan Dimas padahal ia sudah meminta maaf.",
+            desc: "Tetap menyalahkan Furqan padahal ia sudah meminta maaf.",
             impactLabel: "Memutus Hubungan Pertemanan",
             impactTone: "danger",
             outcomeComment: {
@@ -1781,7 +1781,7 @@ const CASES = [
               reactions: "💔"
             },
             consequence:
-              "Dimas menutup seluruh akses komunikasinya dan orang tuanya akhirnya meminta pihak sekolah turun tangan karena anaknya enggan masuk kelas.",
+              "Furqan menutup seluruh akses komunikasinya dan orang tuanya akhirnya meminta pihak sekolah turun tangan karena anaknya enggan masuk kelas.",
             cyberbullyingTitle: "Dampak Akhir Cyberbullying: Penolakan Sosial & Stres",
             cyberbullyingReason:
               "Menolak permintaan maaf korban dengan kalimat menyalahkan memperdalam trauma dan merusak lingkungan belajar.",
@@ -1792,19 +1792,19 @@ const CASES = [
             key: "bela",
             icon: "🛡️",
             label: "Bela Korban",
-            title: "Kuatkan Dimas & ajak tim meminta maaf atas komentar kasar",
-            desc: "Menegaskan bahwa Dimas bagian penting dari 8C dan kalah menang hal biasa.",
+            title: "Kuatkan Furqan & ajak tim meminta maaf atas komentar kasar",
+            desc: "Menegaskan bahwa Furqan bagian penting dari 8C dan kalah menang hal biasa.",
             impactLabel: "Rekonsiliasi & Semangat Kelas",
             impactTone: "safe",
             outcomeComment: {
               author: "Kamu (Siswa)",
               initials: "KM",
               avatarClass: "avatar-student",
-              text: "Nggak ada yang perlu minta maaf karena kalah lomba, Dim! Kamu tetap teman kita di 8C. Besok kumpul istirahat bareng lagi ya!",
+              text: "Nggak ada yang perlu minta maaf karena kalah lomba, Qan! Kamu tetap teman kita di 8C. Besok kumpul istirahat bareng lagi ya!",
               reactions: "❤️ 16"
             },
             consequence:
-              "Teman-teman kelas ikut merangkul Dimas kembali. Suasana kelas mencair dan Dimas tidak jadi menarik diri.",
+              "Teman-teman kelas ikut merangkul Furqan kembali. Suasana kelas mencair dan Furqan tidak jadi menarik diri.",
             cyberbullyingTitle: "Pemulihan Komunitas Setelah Cyberbullying",
             cyberbullyingReason:
               "Menerima kembali korban secara terbuka memutus efek pengucilan dan mengembalikan rasa aman di kelas.",
@@ -1815,7 +1815,7 @@ const CASES = [
             key: "laporkan",
             icon: "🚩",
             label: "Laporkan",
-            title: "Ajak Dimas bicara & laporkan seluruh bukti ke Wali Kelas/BK",
+            title: "Ajak Furqan bicara & laporkan seluruh bukti ke Wali Kelas/BK",
             desc: "Menyerahkan bukti makian, ajakan serbu DM, dan akun palsu ke guru agar ada pembinaan kelas.",
             impactLabel: "Pembinaan & Perdamaian Kelas",
             impactTone: "report",
@@ -1823,7 +1823,7 @@ const CASES = [
               author: "Tindak Lanjut Wali Kelas & BK",
               initials: "⚙️",
               avatarClass: "avatar-system",
-              text: "Wali kelas dan Guru BK mengadakan sesi mediasi kelas 8C tentang sportivitas dan etika digital. Pelaku meminta maaf kepada Dimas.",
+              text: "Wali kelas dan Guru BK mengadakan sesi mediasi kelas 8C tentang sportivitas dan etika digital. Pelaku meminta maaf kepada Furqan.",
               reactions: "🛡️ Masalah Diselesaikan"
             },
             consequence:
