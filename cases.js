@@ -2439,5 +2439,626 @@ const CASES = [
         ]
       }
     ]
+  },
+
+  /* ========================================================================
+   * KASUS 5: PELAKU PEMBUAT POSTINGAN — CHELSEA MEMBULLY ARIF (ALUR BERBEDA)
+   * ======================================================================== */
+  {
+    id: "chelsea-arif",
+    category: "Relasi Kuasa & Gaslighting",
+    title: "Postingan 'Candaan' Chelsea terhadap Arif",
+    summary:
+      "Berbeda dari kasus sebelumnya, kali ini pelaku adalah pemilik postingan yang populer di kelas: Chelsea mengunggah foto candid Arif tanpa izin, membuat voting ejekan, lalu menuduh Arif 'baperan' saat meminta dihapus.",
+    characterLabel: "Pelaku: Chelsea (@chelsea.9b) • Korban: Arif",
+    victimName: "Arif",
+    post: {
+      author: "Chelsea Putri",
+      initials: "CP",
+      avatarClass: "avatar-bully1",
+      handle: "@chelsea.9b",
+      time: "10 menit lalu • Feed Populer Angkatan",
+      badge: "Konten Viral",
+      text: "Wkwk nemu momen langka di kelas 9B tadi! Muka Arif pas ketiduran sambil mangap di jam terakhir 😂 Jangan baper ya Rif, cuma seru-seruan kelas doang kok! ✌️✨",
+      mediaIcon: "📸",
+      mediaTitle: "Foto Candid Arif di Kelas (Tanpa Izin)",
+      mediaSubtitle: "“Kompilasi Kocak Anak 9B — Part 4”"
+    },
+    stages: [
+      {
+        id: 1,
+        topic: "Tahap 1: Candid Berkedok Candaan",
+        questionTitle: "Chelsea memposting foto memalukan Arif sambil menulis 'jangan baper'",
+        context:
+          "Sebagai siswa populer dengan banyak pengikut, postingan Chelsea langsung ramai disukai. Banyak yang tertawa karena mengira itu cuma candaan biasa antarteman.",
+        teacherPrompt:
+          "Pertanyaan untuk kelas: \"Apakah berteman dan menulis 'jangan baper cuma bercanda' memberi hak kepada seseorang untuk mengunggah foto memalukan temannya tanpa izin?\"",
+        stats: { likes: 38, comments: 5, moodLabel: "Suasana: Ramai Tertawa (Berisiko)", moodClass: "mood-warn" },
+        comments: [
+          {
+            author: "Tiara_9B",
+            initials: "T9",
+            avatarClass: "avatar-bystander",
+            text: "Wkwkwk Chels dapet aja momennya 😂😂",
+            reactions: "😂 9",
+            isNew: true
+          },
+          {
+            author: "Gilang_S",
+            initials: "GS",
+            avatarClass: "avatar-bully2",
+            text: "Asli ngakak banget mukanya Arif, jadiin stiker aja sekalian 🤣",
+            reactions: "😂 6",
+            isNew: true
+          }
+        ],
+        choices: [
+          {
+            key: "diamkan",
+            icon: "😶",
+            label: "Diamkan",
+            title: "Diamkan saja karena Chelsea anak populer di kelas",
+            desc: "Merasa nggak enak menegur Chelsea karena postingannya sudah disukai puluhan orang.",
+            impactLabel: "Popularitas Pelaku Menutupi Salah",
+            impactTone: "neutral",
+            outcomeComment: {
+              author: "Situasi Utas (Kamu memilih diam)",
+              initials: "•••",
+              avatarClass: "avatar-bystander",
+              text: "Likes postingan Chelsea naik menjadi 55+. Teman-teman lain makin merasa mengejek foto Arif adalah hal wajar.",
+              reactions: "❤️ +17"
+            },
+            consequence:
+              "Chelsea semakin percaya diri karena tidak ada yang menegurnya. Arif baru membuka HP dan kaget fotonya sudah dilihat puluhan siswa.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Candid Humiliation)",
+            cyberbullyingReason:
+              "Mengambil dan menyebarkan foto candid dalam posisi memalukan tanpa izin tetap merupakan cyberbullying, meskipun dilakukan oleh teman sekelas yang populer dan dibungkus kalimat 'jangan baper'.",
+            attitudeLesson:
+              "Sikapmu: Jumlah 'like' yang banyak tidak membuat sebuah pelanggaran privasi menjadi benar. Diam karena segan pada pelaku populer membiarkan korban menanggung malu."
+          },
+          {
+            key: "nimbrung",
+            icon: "😏",
+            label: "Ikut Nimbrung",
+            title: "Ikut tertawa & tag teman lain supaya makin ramai",
+            desc: "Menulis komentar 'Wkwk kocak banget 😂' agar dianggap seru di circle Chelsea.",
+            impactLabel: "Mendorong Eskalasi Konten",
+            impactTone: "danger",
+            outcomeComment: {
+              author: "Kamu (Siswa)",
+              initials: "KM",
+              avatarClass: "avatar-bully2",
+              text: "Wkwk kocak banget asli, nggak nyangka Arif bisa begitu 😂",
+              reactions: "😂 5"
+            },
+            consequence:
+              "Komentarmu membuat Chelsea merasa kontennya sukses menghibur. Ia berencana membuat lanjutan part berikutnya dengan foto Arif yang lain.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Pemicu Konten Perundungan)",
+            cyberbullyingReason:
+              "Memberi pujian atau tawa pada unggahan yang mempermalukan orang lain mendorong pelaku terus memproduksi konten perundungan demi validasi sosial.",
+            attitudeLesson:
+              "Sikapmu: Demi ikut terlihat asyik di depan teman populer, ikut menertawakan korban justru menjadikanmu pendukung aktif bullying."
+          },
+          {
+            key: "bela",
+            icon: "🛡️",
+            label: "Bela Korban",
+            title: "Ingatkan Chelsea baik-baik untuk minta izin dulu sebelum posting",
+            desc: "Menulis komentar sopan bahwa foto orang tertidur sebaiknya tidak diunggah tanpa persetujuan Arif.",
+            impactLabel: "Mengingatkan Batas Izin & Privasi",
+            impactTone: "safe",
+            outcomeComment: {
+              author: "Kamu (Siswa)",
+              initials: "KM",
+              avatarClass: "avatar-student",
+              text: "Chels, meskipun niatnya bercanda, kalau Arif belum kasih izin sebaiknya jangan di-post ke publik ya. Kasihan kalau dia malu.",
+              reactions: "👍 8"
+            },
+            consequence:
+              "Beberapa pengikut Chelsea yang tadinya ikut tertawa mulai berpikir ulang. Arif melihat bahwa masih ada teman yang memikirkan perasaannya.",
+            cyberbullyingTitle: "Kenapa Postingan 'Candaan' Ini Termasuk Cyberbullying?",
+            cyberbullyingReason:
+              "Candaan yang sehat membuat kedua pihak tertawa. Jika hanya satu pihak yang tertawa sementara pihak lain dipermalukan tanpa izin, itu adalah perundungan.",
+            attitudeLesson:
+              "Sikapmu: Berani mengingatkan teman populer dengan sopan menunjukkan integritas dan empati yang tinggi."
+          },
+          {
+            key: "laporkan",
+            icon: "🚩",
+            label: "Laporkan",
+            title: "Laporkan postingan atas pelanggaran privasi tanpa izin",
+            desc: "Menekan tombol lapor pada unggahan Chelsea agar ditinjau moderator komunitas.",
+            impactLabel: "Peninjauan Konten Publik",
+            impactTone: "report",
+            outcomeComment: {
+              author: "Sistem Moderasi",
+              initials: "⚙️",
+              avatarClass: "avatar-system",
+              text: "Unggahan @chelsea.9b ditandai atas laporan privasi dan persetujuan foto.",
+              reactions: "🛡️ Terlapor"
+            },
+            consequence:
+              "Sistem mencatat laporan terhadap unggahan tersebut sehingga jangkauannya ke feed angkatan mulai dibatasi.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying?",
+            cyberbullyingReason:
+              "Mengunggah foto orang lain tanpa izin dengan tujuan menjadikannya bahan tertawaan publik melanggar privasi dan aturan komunitas sekolah.",
+            attitudeLesson:
+              "Sikapmu: Melaporkan langsung lebih aman jika kamu khawatir ditekan oleh circle pelaku, apalagi jika dibarengi dukungan pribadi ke Arif."
+          }
+        ]
+      },
+      {
+        id: 2,
+        topic: "Tahap 2: Voting Ejekan oleh Pelaku",
+        questionTitle: "Chelsea membuat tantangan voting skor untuk menertawakan Arif",
+        context:
+          "Bukannya berhenti, Chelsea justru menulis komentar tersemat (pinned comment) berisi voting yang menjadikan Arif sebagai bahan lelucon seluruh angkatan.",
+        teacherPrompt:
+          "Pertanyaan untuk kelas: \"Mengapa mengajak banyak orang memberi nilai atau voting terhadap penampilan/wajah teman di komentar (rating) sangat merendahkan martabat manusia?\"",
+        stats: { likes: 44, comments: 9, moodLabel: "Suasana: Objek Lelucon Massal", moodClass: "mood-hot" },
+        comments: [
+          {
+            author: "Chelsea Putri",
+            initials: "CP",
+            avatarClass: "avatar-bully1",
+            text: "📌 [PINNED] Yuk voting! Dari 1 sampai 10, seberapa cocok Arif jadi maskot tidur kelas 9B? Yang komen angka paling unik aku kasih mention! 😂👇",
+            reactions: "😂 12 • 🔥 5",
+            isNew: true
+          }
+        ],
+        choices: [
+          {
+            key: "diamkan",
+            icon: "😶",
+            label: "Diamkan",
+            title: "Diamkan saja, anggap sekadar permainan komentar",
+            desc: "Tidak ikut memberi angka voting, tetapi membiarkan kolom komentar dipenuhi skor ejekan.",
+            impactLabel: "Korban Dijadikan Objek Tontonan",
+            impactTone: "neutral",
+            outcomeComment: {
+              author: "Situasi Utas (Kamu memilih diam)",
+              initials: "•••",
+              avatarClass: "avatar-bystander",
+              text: "Puluhan siswa lain membanjiri komentar dengan angka '10/10' dan julukan 'Maskot Tidur' demi mendapat mention dari Chelsea.",
+              reactions: "💬 +18 komentar"
+            },
+            consequence:
+              "Popularitas Chelsea membuat puluhan siswa ikut-ikutan merundung Arif hanya demi pengakuan (mention).",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Objektifikasi & Penghinaan Publik)",
+            cyberbullyingReason:
+              "Menjadikan teman sebagai objek penilaian atau voting ejekan di depan umum merendahkan harga dirinya dan memobilisasi massa untuk ikut menghina.",
+            attitudeLesson:
+              "Sikapmu: Memanfaatkan popularitas untuk menggerakkan orang lain menertawakan satu siswa adalah penyalahgunaan pengaruh sosial."
+          },
+          {
+            key: "nimbrung",
+            icon: "😏",
+            label: "Ikut Nimbrung",
+            title: "Ikut menulis angka '10/10' demi dapat mention Chelsea",
+            desc: "Membalas tantangan voting Chelsea dengan skor tinggi dan emoji tertawa.",
+            impactLabel: "Ikut Mempermalukan demi Validasi",
+            impactTone: "danger",
+            outcomeComment: {
+              author: "Kamu (Siswa)",
+              initials: "KM",
+              avatarClass: "avatar-bully2",
+              text: "100/10 sih ini Chels fix juara bertahan 😂😂",
+              reactions: "😂 7"
+            },
+            consequence:
+              "Chelsea membalas komentarmu dengan tawa, sementara Arif merasa seluruh teman sekolah menilainya sebagai badut kelas.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Mob Bullying)",
+            cyberbullyingReason:
+              "Ikut berpartisipasi dalam tantangan yang mempermalukan seseorang membuat perundungan terasa seperti permainan yang menyenangkan bagi pelaku, namun menyakitkan bagi korban.",
+            attitudeLesson:
+              "Sikapmu: Tidak layak mengorbankan perasaan teman hanya demi mendapat perhatian atau mention dari akun populer."
+          },
+          {
+            key: "bela",
+            icon: "🛡️",
+            label: "Bela Korban",
+            title: "Tolak ikut voting & ingatkan Arif bukan bahan tontonan",
+            desc: "Menegaskan di komentar bahwa teman bukan objek untuk dinilai atau ditertawakan ramai-ramai.",
+            impactLabel: "Memecah Efek Ikut-ikutan",
+            impactTone: "safe",
+            outcomeComment: {
+              author: "Kamu (Siswa)",
+              initials: "KM",
+              avatarClass: "avatar-student",
+              text: "Nggak lucu ah bikin voting begini, teman kita bukan bahan hiburan buat dikasih nilai. Hentikan yuk!",
+              reactions: "❤️ 11"
+            },
+            consequence:
+              "Sebagian siswa yang hendak mengetik angka voting langsung mengurungkan niatnya dan mulai menyadari bahwa hal itu sudah kelewatan.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying?",
+            cyberbullyingReason:
+              "Mengubah teman menjadi bahan polling atau tantangan ejekan publik termasuk pelecehan sosial yang memicu efek domino.",
+            attitudeLesson:
+              "Sikapmu: Menolak ikut tren buruk di kolom komentar membantu menyadarkan siswa lain yang tadinya hanya ikut-ikutan."
+          },
+          {
+            key: "laporkan",
+            icon: "🚩",
+            label: "Laporkan",
+            title: "Screenshot pinned comment Chelsea & laporkan ke wali kelas",
+            desc: "Menyimpan bukti bahwa Chelsea secara aktif mengajak siswa lain mengejek Arif.",
+            impactLabel: "Bukti Keterlibatan Pelaku Utama",
+            impactTone: "report",
+            outcomeComment: {
+              author: "Catatan Bukti & Moderasi",
+              initials: "⚙️",
+              avatarClass: "avatar-system",
+              text: "Bukti tantangan voting ejekan tersimpan dan postingan dibatasi dari feed utama angkatan.",
+              reactions: "🛡️ Bukti Tersimpan"
+            },
+            consequence:
+              "Kini ada bukti kuat bahwa tindakan tersebut bukan ketidaksengajaan, melainkan ajakan terbuka untuk mempermalukan Arif.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying?",
+            cyberbullyingReason:
+              "Memobilisasi komentar ejekan terhadap seorang siswa merupakan pelanggaran serius terhadap tata tertib sekolah.",
+            attitudeLesson:
+              "Sikapmu: Menyimpan bukti komentar tersemat penting agar pelaku tidak bisa berkilah di kemudian hari."
+          }
+        ]
+      },
+      {
+        id: 3,
+        topic: "Tahap 3: Gaslighting Saat Korban Protes",
+        questionTitle: "Arif meminta fotonya dihapus, tapi Chelsea membalikkan keadaan",
+        context:
+          "Arif akhirnya muncul dan meminta dengan sopan agar postingan dihapus. Alih-alih meminta maaf, Chelsea malah menyalahkan Arif karena dianggap 'baperan' dan 'merusak suasana'.",
+        teacherPrompt:
+          "Pertanyaan untuk kelas: \"Pernahkah kalian mendengar pelaku bullying berkata 'gitu aja baper'? Mengapa menyalahkan korban yang merasa tersakiti disebut gaslighting?\"",
+        stats: { likes: 45, comments: 14, moodLabel: "Suasana: Gaslighting & Menyalahkan Korban", moodClass: "mood-hot" },
+        comments: [
+          {
+            author: "Arif Hidayat",
+            initials: "AH",
+            avatarClass: "avatar-victim",
+            text: "Chels tolong banget hapus fotonya ya, aku nggak nyaman dilihat satu angkatan begini 🙏",
+            reactions: "👍 4",
+            isNew: true
+          },
+          {
+            author: "Chelsea Putri",
+            initials: "CP",
+            avatarClass: "avatar-bully1",
+            text: "Dih gitu aja baperan amat sih Rif, kayak nggak pernah bercanda aja! Temen sendiri kok sensitif banget, ngerusak mood aja 🙄",
+            reactions: "😂 8 • 👍 5",
+            isNew: true
+          }
+        ],
+        choices: [
+          {
+            key: "diamkan",
+            icon: "😶",
+            label: "Diamkan",
+            title: "Diamkan karena takut dianggap ikut 'baperan' juga",
+            desc: "Sebenarnya kasihan pada Arif, tetapi ragu berbicara setelah Chelsea bilang 'ngerusak mood'.",
+            impactLabel: "Korban Meragukan Dirinya Sendiri",
+            impactTone: "neutral",
+            outcomeComment: {
+              author: "Situasi Utas (Kamu memilih diam)",
+              initials: "•••",
+              avatarClass: "avatar-bystander",
+              text: "Arif terlihat ragu membalas lagi karena takut semakin dicap sensitif dan tidak asyik oleh sekelas.",
+              reactions: "😔 Terdiam"
+            },
+            consequence:
+              "Arif mulai bertanya-tanya apakah dirinya memang terlalu sensitif, padahal hak privasinya jelas-jelas dilanggar.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Gaslighting & Victim Blaming)",
+            cyberbullyingReason:
+              "Gaslighting terjadi ketika pelaku memanipulasi korban agar merasa dirinyalah yang bersalah atau berlebihan ('baperan'), padahal pelaku yang melanggar batas.",
+            attitudeLesson:
+              "Sikapmu: Label 'baperan' adalah senjata pelaku agar korban dan penonton merasa bersalah saat membela diri."
+          },
+          {
+            key: "nimbrung",
+            icon: "😏",
+            label: "Ikut Nimbrung",
+            title: "Memihak Chelsea dengan bilang 'Santai aja kali Rif'",
+            desc: "Membalas komentar Arif seolah-olah Arif memang terlalu sensitif.",
+            impactLabel: "Menguatkan Gaslighting Pelaku",
+            impactTone: "danger",
+            outcomeComment: {
+              author: "Kamu (Siswa)",
+              initials: "KM",
+              avatarClass: "avatar-bully2",
+              text: "Santai aja kali Rif, cuma foto doang nggak usah dibawa serius amat 😅",
+              reactions: "👍 6"
+            },
+            consequence:
+              "Dukunganmu membuat Arif merasa suaranya tidak sah. Haknya atas foto dirinya sendiri terabaikan oleh tekanan kelompok.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Normalisasi Gaslighting)",
+            cyberbullyingReason:
+              "Menyuruh korban 'santai' ketika ia sudah menyatakan ketidaknyamanannya memaksa korban menerima perundungan secara diam.",
+            attitudeLesson:
+              "Sikapmu: Batas kenyamanan seseorang ditentukan oleh orang itu sendiri, bukan oleh pelaku atau penonton."
+          },
+          {
+            key: "bela",
+            icon: "🛡️",
+            label: "Bela Korban",
+            title: "Tegaskan bahwa meminta foto dihapus itu hak Arif, bukan baperan",
+            desc: "Mendukung keberanian Arif bersuara dan meminta Chelsea menghormati penolakan Arif.",
+            impactLabel: "Mematahkan Gaslighting",
+            impactTone: "safe",
+            outcomeComment: {
+              author: "Kamu (Siswa)",
+              initials: "KM",
+              avatarClass: "avatar-student",
+              text: "Minta fotonya dihapus saat nggak nyaman itu haknya Arif, bukan baperan! Kalau yang difoto udah nggak ketawa, berarti itu bukan candaan lagi Chels.",
+              reactions: "❤️ 14 • 👍 9"
+            },
+            consequence:
+              "Kalimatmu membuka mata banyak teman kelas. Beberapa yang tadinya memihak Chelsea mulai berbalik mendukung permintaan Arif.",
+            cyberbullyingTitle: "Mengenali & Mematahkan Gaslighting",
+            cyberbullyingReason:
+              "Menolak dijadikan bahan tertawaan adalah hak dasar privasi. Menyebutnya 'baper' adalah taktik pengalihan kesalahan dari pelaku ke korban.",
+            attitudeLesson:
+              "Sikapmu: Mengucapkan aturan sederhana—'kalau korbannya nggak nyaman, itu bukan candaan'—langsung mematahkan argumen pelaku."
+          },
+          {
+            key: "laporkan",
+            icon: "🚩",
+            label: "Laporkan",
+            title: "Laporkan penolakan penghapusan foto ke Guru BK / admin sekolah",
+            desc: "Menunjukkan bukti bahwa Arif sudah meminta baik-baik namun ditolak dan diejek balik oleh Chelsea.",
+            impactLabel: "Penegakan Hak Privasi Korban",
+            impactTone: "report",
+            outcomeComment: {
+              author: "Admin Komunitas Sekolah",
+              initials: "⚙️",
+              avatarClass: "avatar-system",
+              text: "Permintaan penghapusan foto oleh pemilik wajah diverifikasi. Postingan masuk status peringatan penghapusan oleh admin.",
+              reactions: "🛡️ Diproses Admin"
+            },
+            consequence:
+              "Ketika korban sudah menyatakan keberatan secara eksplisit, admin sekolah dan Guru BK memiliki dasar kuat untuk mewajibkan penghapusan unggahan.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying?",
+            cyberbullyingReason:
+              "Tetap mempertahankan konten yang mempermalukan setelah subjek foto meminta dihapus menunjukkan niat merundung secara sadar.",
+            attitudeLesson:
+              "Sikapmu: Melaporkan penolakan pelaku mempercepat perlindungan hak privasi Arif."
+          }
+        ]
+      },
+      {
+        id: 4,
+        topic: "Tahap 4: Ancaman Pengucilan oleh Geng Pelaku",
+        questionTitle: "Chelsea dan pengikutnya mengancam mengucilkan Arif dari kelompok kelas",
+        context:
+          "Merasa otoritasnya ditantang, Chelsea bersama temannya mengancam akan mendiamkan dan mengeluarkan Arif dari pergaulan kelas jika ia masih mempermasalahkan postingan tersebut.",
+        teacherPrompt:
+          "Pertanyaan untuk kelas: \"Apa yang membuat siswa sering takut menegur teman yang populer? Bagaimana dampak ancaman pengucilan seperti ini?\"",
+        stats: { likes: 46, comments: 18, moodLabel: "Suasana: Tekanan & Ancaman Sosial", moodClass: "mood-hot" },
+        comments: [
+          {
+            author: "Chelsea Putri",
+            initials: "CP",
+            avatarClass: "avatar-bully1",
+            text: "Terserah deh, kalau masih ribet nyuruh hapus segala, besok nggak usah gabung acara kelas atau satu kelompok sama geng kita ya!",
+            reactions: "👍 7",
+            isNew: true
+          },
+          {
+            author: "Gilang_S",
+            initials: "GS",
+            avatarClass: "avatar-bully2",
+            text: "Betul, yang nggak asik mending minggir aja dari sirkel 9B.",
+            reactions: "🔥 4",
+            isNew: true
+          }
+        ],
+        choices: [
+          {
+            key: "diamkan",
+            icon: "😶",
+            label: "Diamkan",
+            title: "Diamkan karena takut ikut dimusuhi geng Chelsea",
+            desc: "Khawatir jika membela Arif, kamu sendiri yang akan dikucilkan dari kerja kelompok besok.",
+            impactLabel: "Kekuasaan Geng Mendominasi",
+            impactTone: "neutral",
+            outcomeComment: {
+              author: "Situasi Kelas (Kamu memilih diam)",
+              initials: "•••",
+              avatarClass: "avatar-bystander",
+              text: "Tidak ada yang berani menyanggah ancaman Chelsea. Arif makin tertekan memikirkan suasana kelas besok pagi.",
+              reactions: "😰 Tertekan"
+            },
+            consequence:
+              "Ancaman sosial membuat satu kelas bungkam. Chelsea merasa kekuasaannya di kelas berhasil membungkam protes.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Intimidasi & Exclusion)",
+            cyberbullyingReason:
+              "Menggunakan ancaman pengucilan kelompok untuk memaksa korban diam saat dirugikan adalah bentuk intimidasi sosial (relational bullying / exclusion).",
+            attitudeLesson:
+              "Sikapmu: Takut dimusuhi itu manusiawi, tetapi kamu tetap bisa mengambil jalur aman seperti melapor secara rahasia ke Guru BK atau menghubungi Arif lewat pesan pribadi."
+          },
+          {
+            key: "nimbrung",
+            icon: "😏",
+            label: "Ikut Nimbrung",
+            title: "Ikut menekan Arif supaya mengalah saja",
+            desc: "Membalas komentar untuk menyuruh Arif diam agar tidak cari masalah dengan geng Chelsea.",
+            impactLabel: "Melanggengkan Intimidasi Kelompok",
+            impactTone: "danger",
+            outcomeComment: {
+              author: "Kamu (Siswa)",
+              initials: "KM",
+              avatarClass: "avatar-bully2",
+              text: "Udah sih Rif ngalah aja, daripada besok ribet nggak punya kelompok.",
+              reactions: "👍 4"
+            },
+            consequence:
+              "Arif semakin terpojok karena merasa teman lain pun lebih memilih tunduk pada ancaman Chelsea daripada membela keadilan.",
+            cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Menekan Korban Agar Bungkam)",
+            cyberbullyingReason:
+              "Membantu pelaku menekan korban agar menerima perlakuan buruk memperkuat ketidakseimbangan kuasa dalam perundungan.",
+            attitudeLesson:
+              "Sikapmu: Menyuruh korban mengalah bukanlah perdamaian, melainkan membiarkan pelaku terus semena-mena."
+          },
+          {
+            key: "bela",
+            icon: "🛡️",
+            label: "Bela Korban",
+            title: "Tolak ancaman pengucilan & ajak Arif satu kelompok denganmu",
+            desc: "Menegaskan bahwa kelas 9B bukan milik satu geng saja dan menawarkan pertemanan terbuka untuk Arif.",
+            impactLabel: "Menghancurkan Ancaman Pengucilan",
+            impactTone: "safe",
+            outcomeComment: {
+              author: "Kamu (Siswa)",
+              initials: "KM",
+              avatarClass: "avatar-student",
+              text: "Kelas 9B milik kita semua, bukan milik satu geng! Arif, besok kamu satu kelompok sama aku aja, nggak usah takut sama ancaman kayak gini.",
+              reactions: "❤️ 17"
+            },
+            consequence:
+              "Ancaman Chelsea seketika kehilangan kekuatannya. Beberapa siswa lain ikut berkomentar bersedia satu kelompok dengan Arif.",
+            cyberbullyingTitle: "Melawan Relasi Kuasa dalam Cyberbullying",
+            cyberbullyingReason:
+              "Pelaku yang populer mengandalkan ketakutan akan pengucilan. Ketika teman lain berdiri bersama korban, kekuatan intimidasi itu runtuh.",
+            attitudeLesson:
+              "Sikapmu: Menawarkan ruang aman secara nyata ('satu kelompok sama aku') mematahkan ancaman pengucilan seketika."
+          },
+          {
+            key: "laporkan",
+            icon: "🚩",
+            label: "Laporkan",
+            title: "Laporkan ancaman pengucilan ke Wali Kelas 9B & Guru BK",
+            desc: "Mengirimkan tangkapan layar ancaman boikot kelompok agar wali kelas melakukan intervensi.",
+            impactLabel: "Perlindungan Struktural dari Guru",
+            impactTone: "report",
+            outcomeComment: {
+              author: "Wali Kelas 9B & Guru BK",
+              initials: "⚙️",
+              avatarClass: "avatar-system",
+              text: "Wali kelas mencatat ancaman pengucilan tersebut dan memastikan pembagian kelompok belajar diatur secara adil tanpa intimidasi.",
+              reactions: "🛡️ Ditangani Guru"
+            },
+            consequence:
+              "Chelsea tidak bisa lagi mengontrol pembagian kelompok atau mengancam Arif di luar aturan sekolah.",
+            cyberbullyingTitle: "Kenapa Ancaman Pengucilan Perlu Dilaporkan?",
+            cyberbullyingReason:
+              "Intimidasi di media sosial yang mengancam hak belajar dan kerja kelompok di kelas merupakan masalah serius yang harus diketahui wali kelas.",
+            attitudeLesson:
+              "Sikapmu: Mengadu ke guru dalam kasus intimidasi bukanlah 'tukang mengadu', melainkan menjaga keadilan di kelas."
+          }
+        ]
+      },
+      {
+        id: 5,
+        topic: "Tahap 5: Pertanggungjawaban & Pemulihan",
+        questionTitle: "Arif hampir mengalah & memilih keluar dari obrolan kelas",
+        context:
+          "Arif lelah menghadapi komentar dan ancaman dari Chelsea beserta pengikutnya. Ia menulis pesan akan mengalah dan keluar dari grup agar tidak ada keributan lagi.",
+        teacherPrompt:
+          "Pertanyaan untuk kelas: \"Jika kalian berada di posisi teman sekelas Chelsea dan Arif, apa pelajaran terbesar dari kasus ini—baik bagi yang pernah menjadi penonton, korban, maupun yang pernah 'sekadar bercanda' seperti Chelsea?\"",
+        stats: { likes: 43, comments: 21, moodLabel: "Suasana: Titik Balik Keadilan", moodClass: "mood-hot" },
+        comments: [
+          {
+            author: "Arif Hidayat",
+            initials: "AH",
+            avatarClass: "avatar-victim",
+            text: "Yaudah deh kalau memang aku dianggap baperan dan ngerusak suasana. Biar fotonya tetap ada juga nggak apa-apa, aku keluar dari grup aja...",
+            reactions: "😢 6",
+            isNew: true
+          }
+        ],
+        choices: [
+          {
+            key: "diamkan",
+            icon: "😶",
+            label: "Diamkan",
+            title: "Biarkan Arif mengalah supaya kolom komentar tenang",
+            desc: "Merasa lega karena keributan selesai, meski Arif mengalah dengan hati terluka.",
+            impactLabel: "Keadilan Gagal Ditegakkan",
+            impactTone: "neutral",
+            outcomeComment: {
+              author: "Status Utas",
+              initials: "•••",
+              avatarClass: "avatar-bystander",
+              text: "Arif keluar dari forum kelas, sementara foto candid-nya tetap tertinggal di feed Chelsea sebagai bahan tawa.",
+              reactions: "Arif keluar"
+            },
+            consequence:
+              "Masalah tampak tenang di permukaan, tetapi Chelsea tidak pernah belajar batas bercanda dan Arif menanggung luka psikologis sendirian.",
+            cyberbullyingTitle: "Dampak Akhir: Ketenangan Palsu (False Peace)",
+            cyberbullyingReason:
+              "Mengorbankan perasaan korban demi 'suasana tenang' tidak menyelesaikan perundungan, melainkan memberi contoh bahwa yang populer selalu menang.",
+            attitudeLesson:
+              "Sikapmu: Perdamaian sejati hadir dari keadilan dan penghapusan konten yang menyakiti, bukan dari korban yang terpaksa diam."
+          },
+          {
+            key: "nimbrung",
+            icon: "😏",
+            label: "Ikut Nimbrung",
+            title: "Balas 'Nah gitu kek dari tadi biar nggak drama'",
+            desc: "Menutup obrolan dengan menyalahkan Arif karena dianggap membuat drama.",
+            impactLabel: "Menutup Luka dengan Penyangkalan",
+            impactTone: "danger",
+            outcomeComment: {
+              author: "Kamu (Siswa)",
+              initials: "KM",
+              avatarClass: "avatar-bully1",
+              text: "Nah gitu kek dari tadi, jadi nggak usah drama panjang-panjang.",
+              reactions: "💔"
+            },
+            consequence:
+              "Arif kehilangan kepercayaan pada seluruh teman kelasnya dan merasa tidak ada gunanya membela diri saat disakiti.",
+            cyberbullyingTitle: "Dampak Akhir Cyberbullying: Trauma & Ketidakpercayaan",
+            cyberbullyingReason:
+              "Menyebut pembelaan diri korban sebagai 'drama' membuat korban enggan mencari pertolongan di masa depan.",
+            attitudeLesson:
+              "Sikapmu: Menolak menyebut rasa sakit orang lain sebagai 'drama' adalah dasar dari empati."
+          },
+          {
+            key: "bela",
+            icon: "🛡️",
+            label: "Bela Korban",
+            title: "Minta Arif jangan keluar & desak Chelsea hapus postingan dengan hormat",
+            desc: "Menyatukan suara teman-teman kelas agar Chelsea meminta maaf dan menurunkan foto tersebut.",
+            impactLabel: "Kesadaran Kolektif Kelas",
+            impactTone: "safe",
+            outcomeComment: {
+              author: "Kamu & Teman Kelas",
+              initials: "KM",
+              avatarClass: "avatar-student",
+              text: "Jangan keluar Rif, kamu nggak salah! Chels, sebagai teman kita minta tolong dengan baik, hapus fotonya dan minta maaf ya. Bercanda ada batasnya.",
+              reactions: "❤️ 21"
+            },
+            consequence:
+              "Melihat mayoritas teman kelas bersikap adil, Chelsea akhirnya sadar bahwa 'candaannya' sudah kelewatan. Ia menghapus postingan dan meminta maaf kepada Arif.",
+            cyberbullyingTitle: "Kekuatan Norma Positif Teman Sebaya",
+            cyberbullyingReason:
+              "Pelaku sering berhenti bukan karena dimarahi orang asing, melainkan ketika lingkungan terdekatnya kompak menegaskan bahwa perilaku itu tidak pantas.",
+            attitudeLesson:
+              "Sikapmu: Keberanian bersama membuat pelaku sadar kesalahan tanpa harus membalas dengan kebencian."
+          },
+          {
+            key: "laporkan",
+            icon: "🚩",
+            label: "Laporkan",
+            title: "Dampingi Arif temui Guru BK untuk mediasi & penghapusan konten",
+            desc: "Menyerahkan seluruh bukti dari postingan awal hingga ancaman agar diselesaikan adil di sekolah.",
+            impactLabel: "Pemulihan Adil & Pembinaan Pelaku",
+            impactTone: "report",
+            outcomeComment: {
+              author: "Mediasi Resmi Sekolah",
+              initials: "⚙️",
+              avatarClass: "avatar-system",
+              text: "Guru BK memediasi Chelsea dan Arif dengan bukti lengkap. Chelsea wajib menghapus unggahan, meminta maaf tulus, dan mendapat pembinaan etika digital.",
+              reactions: "🛡️ Selesai Adil"
+            },
+            consequence:
+              "Arif mendapatkan pemulihan nama baik dan rasa aman di kelas. Chelsea juga mendapatkan pembelajaran penting tentang batas privasi dan tanggung jawab sebagai siswa populer.",
+            cyberbullyingTitle: "Pentingnya Akuntabilitas Pelaku",
+            cyberbullyingReason:
+              "Pembinaan sekolah memastikan pelaku memahami dampak tindakannya (postingan candid, voting, gaslighting, ancaman pengucilan) agar tidak terulang kepada siswa lain.",
+            attitudeLesson:
+              "Sikapmu: Mendampingi korban hingga tuntas memastikan keadilan berlaku untuk semua siswa, tanpa memandang siapa yang populer."
+          }
+        ]
+      }
+    ]
   }
 ];

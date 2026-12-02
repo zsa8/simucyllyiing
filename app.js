@@ -13,8 +13,6 @@ const ATTITUDE_SUMMARY_META = {
 const state = {
   selectedCaseIndex: 0,
   currentStageIndex: 0,
-  teacherMode: false,
-  projectorMode: false,
   // Menyimpan pilihan pertama siswa di tiap tahap agar refleksi akhir tetap akurat meski guru/siswa mencoba pilihan lain
   recordedChoices: {},
   activeChoice: null
@@ -34,8 +32,6 @@ const el = {
   stageTopicText: document.getElementById("stageTopicText"),
   progressSteps: document.getElementById("progressSteps"),
 
-  btnTeacherMode: document.getElementById("btnTeacherMode"),
-  btnProjectorMode: document.getElementById("btnProjectorMode"),
   btnRestartTop: document.getElementById("btnRestartTop"),
   btnPlayAgain: document.getElementById("btnPlayAgain"),
   btnChooseOtherCase: document.getElementById("btnChooseOtherCase"),
@@ -54,9 +50,6 @@ const el = {
   commentCount: document.getElementById("commentCount"),
   moodBadge: document.getElementById("moodBadge"),
   commentList: document.getElementById("commentList"),
-
-  teacherBox: document.getElementById("teacherBox"),
-  teacherPromptText: document.getElementById("teacherPromptText"),
 
   choicePanel: document.getElementById("choicePanel"),
   checkpointLabel: document.getElementById("checkpointLabel"),
@@ -95,9 +88,6 @@ function init() {
   el.btnRestartTop.addEventListener("click", resetToIntro);
   el.btnPlayAgain.addEventListener("click", () => startCase(state.selectedCaseIndex));
   el.btnChooseOtherCase.addEventListener("click", resetToIntro);
-
-  el.btnTeacherMode.addEventListener("click", toggleTeacherMode);
-  el.btnProjectorMode.addEventListener("click", toggleProjectorMode);
 
   el.btnTryOther.addEventListener("click", reopenChoicesForCurrentStage);
   el.btnNextStage.addEventListener("click", goToNextStage);
@@ -144,7 +134,8 @@ function renderCaseSelector() {
 
     const character = document.createElement("span");
     character.className = "case-character";
-    character.textContent = `Tokoh: ${caseItem.post.author} (${caseItem.post.handle})`;
+    character.textContent =
+      caseItem.characterLabel || `Tokoh: ${caseItem.post.author} (${caseItem.post.handle})`;
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -159,18 +150,6 @@ function renderCaseSelector() {
     card.appendChild(bottom);
     el.caseGrid.appendChild(card);
   });
-}
-
-function toggleTeacherMode() {
-  state.teacherMode = !state.teacherMode;
-  el.btnTeacherMode.setAttribute("aria-pressed", String(state.teacherMode));
-  el.teacherBox.classList.toggle("hidden", !state.teacherMode);
-}
-
-function toggleProjectorMode() {
-  state.projectorMode = !state.projectorMode;
-  el.btnProjectorMode.setAttribute("aria-pressed", String(state.projectorMode));
-  document.body.classList.toggle("projector-mode", state.projectorMode);
 }
 
 function startCase(caseIndex) {
@@ -193,6 +172,7 @@ function startCase(caseIndex) {
 
 function renderPostHeader() {
   const { post } = getActiveCase();
+  el.postAvatar.className = `avatar ${post.avatarClass || "avatar-victim"}`;
   el.postAvatar.textContent = post.initials;
   el.postAuthorName.textContent = post.author;
   el.postHandle.textContent = post.handle;
@@ -344,9 +324,6 @@ function renderStage() {
   el.moodBadge.textContent = stage.stats.moodLabel;
   el.moodBadge.className = `mood-pill ${stage.stats.moodClass}`;
 
-  // Teacher prompt
-  el.teacherPromptText.textContent = stage.teacherPrompt;
-
   // Render thread without outcome yet
   renderCommentThread(null);
 
@@ -474,6 +451,8 @@ function renderSummary() {
     else harmfulCount += 1;
   });
 
+  const victimName = activeCase.victimName || activeCase.post.author;
+
   if (protectiveCount === stages.length) {
     el.summaryHeadline.textContent = "Pelindung Ruang Digital yang Sigap! 🛡️";
     el.summarySubtitle.textContent =
@@ -481,7 +460,7 @@ function renderSummary() {
   } else if (protectiveCount >= 3) {
     el.summaryHeadline.textContent = "Sudah Peka, Masih Bisa Lebih Konsisten 💪";
     el.summarySubtitle.textContent =
-      `Pada kasus "${activeCase.title}", kamu beberapa kali mengambil langkah melindungi ${activeCase.post.author}. Mari diskusikan bersama kelas apa yang membuat seseorang kadang ragu bertindak di momen lainnya.`;
+      `Pada kasus "${activeCase.title}", kamu beberapa kali mengambil langkah melindungi ${victimName}. Mari diskusikan bersama kelas apa yang membuat seseorang kadang ragu bertindak di momen lainnya.`;
   } else {
     el.summaryHeadline.textContent = "Saatnya Refleksi Bersama Kelas 🔍";
     el.summarySubtitle.textContent =

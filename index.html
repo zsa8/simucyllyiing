@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RuangKomentar — Simulasi Anti-Cyberbullying untuk Kelas</title>
+  <title> Ruang Komentar — Simulasi Anti-Cyberbullying untuk Kelas</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,19 +14,11 @@
         <span class="brand-badge" aria-hidden="true">💬</span>
         <div>
           <h1 class="brand-title">Ruang Kita</h1>
-          <p class="brand-subtitle">Simulasi Interaktif Literasi Digital &amp; Anti-Cyberbullying</p>
+          <p class="brand-subtitle">Simulasi Interaktif Literasi Digital &amp; Anti-Cyberbullying by Mahasiswa TUJ!</p>
         </div>
       </div>
 
       <div class="topbar-controls">
-        <button type="button" class="btn-tool" id="btnTeacherMode" aria-pressed="false" title="Tampilkan panduan pertanyaan untuk diskusi kelas">
-          <span aria-hidden="true">👩‍🏫</span>
-          <span>Panduan Guru</span>
-        </button>
-        <button type="button" class="btn-tool" id="btnProjectorMode" aria-pressed="false" title="Perbesar ukuran teks untuk layar proyektor kelas">
-          <span aria-hidden="true">📽️</span>
-          <span>Mode Proyektor</span>
-        </button>
         <button type="button" class="btn-tool btn-reset hidden" id="btnRestartTop" title="Kembali ke daftar pilihan kasus">
           <span aria-hidden="true">↺</span>
           <span>Pilih Kasus Lain</span>
@@ -50,7 +42,7 @@
     <main class="main-container">
       <!-- Intro & Case Selection Screen -->
       <section class="intro-card" id="introScreen">
-        <div class="intro-tag">Simulasi Kelas • Tanpa Login • 4 Pilihan Kasus • 5 Titik Keputusan</div>
+        <div class="intro-tag">Simulasi Kelas • Tanpa Login • 5 Pilihan Kasus • 5 Titik Keputusan</div>
         <h2 class="intro-title">Pilih Kasus &amp; Hadapi Kolom Komentar yang Memanas</h2>
         <p class="intro-desc">
           Siswa dapat memilih satu dari beberapa kasus nyata yang sering terjadi di lingkungan sekolah.
@@ -81,7 +73,7 @@
 
         <div class="case-section-header">
           <h3>📚 Pilih Kasus untuk Dimainkan</h3>
-          <span class="case-count-badge" id="caseCountBadge">4 Kasus Tersedia</span>
+          <span class="case-count-badge" id="caseCountBadge">5 Kasus Tersedia</span>
         </div>
         <div class="case-grid" id="caseGrid"></div>
       </section>
@@ -134,14 +126,6 @@
 
         <!-- Right Column: Decision Choices, Consequence & Educational Feedback -->
         <aside class="decision-column" aria-label="Panel pilihan sikap dan umpan balik">
-          <!-- Teacher Guide Box (collapsible via topbar button) -->
-          <div class="teacher-box hidden" id="teacherBox">
-            <div class="teacher-box-header">
-              <span>👩‍🏫 Panduan Diskusi Guru</span>
-            </div>
-            <p id="teacherPromptText"></p>
-          </div>
-
           <!-- Decision Prompt Card -->
           <div class="panel-card" id="choicePanel">
             <div class="checkpoint-badge" id="checkpointLabel">Titik Keputusan 1</div>
