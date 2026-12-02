@@ -13,7 +13,7 @@
       <div class="topbar-brand">
         <span class="brand-badge" aria-hidden="true">💬</span>
         <div>
-          <h1 class="brand-title">RuangKomentar</h1>
+          <h1 class="brand-title">Ruang Kita</h1>
           <p class="brand-subtitle">Simulasi Interaktif Literasi Digital &amp; Anti-Cyberbullying</p>
         </div>
       </div>
@@ -27,9 +27,9 @@
           <span aria-hidden="true">📽️</span>
           <span>Mode Proyektor</span>
         </button>
-        <button type="button" class="btn-tool btn-reset hidden" id="btnRestartTop" title="Mulai ulang skenario dari awal">
+        <button type="button" class="btn-tool btn-reset hidden" id="btnRestartTop" title="Kembali ke daftar pilihan kasus">
           <span aria-hidden="true">↺</span>
-          <span>Ulangi</span>
+          <span>Pilih Kasus Lain</span>
         </button>
       </div>
     </header>
@@ -37,29 +37,24 @@
     <!-- Progress Bar (visible during scenario) -->
     <div class="progress-wrap hidden" id="progressWrap" aria-label="Kemajuan skenario">
       <div class="progress-meta">
-        <span id="progressText">Titik Keputusan 1 dari 4</span>
+        <div class="progress-left">
+          <span class="case-active-pill" id="progressCaseTitle">Kasus</span>
+          <span id="progressText">Titik Keputusan 1 dari 5</span>
+        </div>
         <span id="stageTopicText" class="stage-topic-pill">Tahap Awal</span>
       </div>
-      <div class="progress-steps" id="progressSteps" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
-        <div class="progress-dot active" data-step="0">1</div>
-        <div class="progress-line"></div>
-        <div class="progress-dot" data-step="1">2</div>
-        <div class="progress-line"></div>
-        <div class="progress-dot" data-step="2">3</div>
-        <div class="progress-line"></div>
-        <div class="progress-dot" data-step="3">4</div>
-      </div>
+      <div class="progress-steps" id="progressSteps" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"></div>
     </div>
 
     <!-- Main Content -->
     <main class="main-container">
-      <!-- Intro Screen -->
+      <!-- Intro & Case Selection Screen -->
       <section class="intro-card" id="introScreen">
-        <div class="intro-tag">Skenario Kelas • Tanpa Login • 4 Titik Keputusan</div>
-        <h2 class="intro-title">Ketika Kolom Komentar Mulai Memanas...</h2>
+        <div class="intro-tag">Simulasi Kelas • Tanpa Login • 4 Pilihan Kasus • 5 Titik Keputusan</div>
+        <h2 class="intro-title">Pilih Kasus &amp; Hadapi Kolom Komentar yang Memanas</h2>
         <p class="intro-desc">
-          Kamu akan mengikuti satu utas komentar di media sosial sekolah dari awal hingga akhir.
-          Di <strong>4 titik penting</strong>, kamu harus memilih sikap:
+          Siswa dapat memilih satu dari beberapa kasus nyata yang sering terjadi di lingkungan sekolah.
+          Setiap kasus memiliki <strong>5 titik keputusan</strong> dengan 4 pilihan sikap:
           <strong>diamkan</strong>, <strong>ikut nimbrung</strong>, <strong>bela korban</strong>, atau <strong>laporkan</strong>.
         </p>
 
@@ -67,9 +62,9 @@
           <div class="intro-box">
             <h3>🎯 Cara Bermain di Kelas</h3>
             <ul>
-              <li>Baca postingan dan komentar terbaru bersama guru.</li>
-              <li>Diskusikan dan pilih satu sikap di tiap momen.</li>
-              <li>Amati akibat langsungnya dan pahami mengapa perilaku tersebut termasuk <em>cyberbullying</em>.</li>
+              <li>Pilih salah satu kasus di bawah sesuai topik diskusi kelas.</li>
+              <li>Baca postingan dan utas komentar terbaru di tiap tahap.</li>
+              <li>Pilih sikap, lalu amati akibat langsung serta penjelasan <em>cyberbullying</em>-nya.</li>
             </ul>
           </div>
           <div class="intro-box">
@@ -80,15 +75,15 @@
               <span class="chip chip-safe">🛡️ Bela Korban</span>
               <span class="chip chip-report">🚩 Laporkan</span>
             </div>
-            <p class="intro-note">Setiap pilihan langsung menunjukkan dampak nyata di kolom komentar.</p>
+            <p class="intro-note">Setiap kasus berjalan lurus dalam 5 tahap agar mudah dibahas bersama guru.</p>
           </div>
         </div>
 
-        <div class="intro-actions">
-          <button type="button" class="btn-primary btn-lg" id="btnStart">
-            Mulai Skenario Sekarang →
-          </button>
+        <div class="case-section-header">
+          <h3>📚 Pilih Kasus untuk Dimainkan</h3>
+          <span class="case-count-badge" id="caseCountBadge">4 Kasus Tersedia</span>
         </div>
+        <div class="case-grid" id="caseGrid"></div>
       </section>
 
       <!-- Scenario Workspace (2 Columns) -->
@@ -97,28 +92,25 @@
         <article class="feed-column" aria-label="Simulasi postingan dan kolom komentar">
           <div class="social-post">
             <div class="post-header">
-              <div class="avatar avatar-victim" aria-hidden="true">RP</div>
+              <div class="avatar avatar-victim" id="postAvatar" aria-hidden="true">RP</div>
               <div class="post-author">
                 <div class="author-row">
-                  <strong>Rafi Pratama</strong>
-                  <span class="handle">@rafi.8b</span>
+                  <strong id="postAuthorName">Rafi Pratama</strong>
+                  <span class="handle" id="postHandle">@rafi.8b</span>
                 </div>
-                <span class="post-time">Baru saja • Komunitas Sekolah</span>
+                <span class="post-time" id="postTime">Baru saja • Komunitas Sekolah</span>
               </div>
-              <span class="post-badge">Karya Siswa</span>
+              <span class="post-badge" id="postBadge">Karya Siswa</span>
             </div>
 
             <div class="post-body">
-              <p>
-                Latihan video presentasi buat lomba poster digital tingkat kota besok!
-                Maaf masih agak kaku ngomong di depan kamera, semoga lancar ya teman-teman 🙏🎨
-              </p>
+              <p id="postText"></p>
               <div class="post-media-preview">
                 <div class="media-thumb">
-                  <span class="play-icon" aria-hidden="true">▶</span>
+                  <span class="play-icon" id="postMediaIcon" aria-hidden="true">▶</span>
                   <div class="media-caption">
-                    <strong>Video Latihan Presentasi (00:45)</strong>
-                    <span>“Poster Digital: Jaga Ruang Aman di Internet”</span>
+                    <strong id="postMediaTitle"></strong>
+                    <span id="postMediaSubtitle"></span>
                   </div>
                 </div>
               </div>
@@ -194,14 +186,14 @@
 
       <!-- Summary / Class Reflection Screen -->
       <section class="summary-card hidden" id="summaryScreen">
-        <div class="intro-tag">Skenario Selesai • Refleksi Bersama Kelas</div>
+        <div class="intro-tag" id="summaryCaseLabel">Skenario Selesai • Refleksi Bersama Kelas</div>
         <h2 class="summary-title" id="summaryHeadline">Ringkasan Sikapmu di Kolom Komentar</h2>
         <p class="summary-subtitle" id="summarySubtitle"></p>
 
         <div class="summary-stats" id="summaryStats"></div>
 
         <div class="summary-timeline">
-          <h3>📝 Jejak Pilihanmu di 4 Titik Keputusan</h3>
+          <h3>📝 Jejak Pilihanmu di 5 Titik Keputusan</h3>
           <div class="timeline-list" id="timelineList"></div>
         </div>
 
@@ -221,20 +213,24 @@
             <ul>
               <li>Mengapa komentar yang awalnya dianggap “cuma bercanda” bisa cepat berubah menjadi perundungan serius?</li>
               <li>Jika kamu melihat temanmu diam saja saat ada yang dirundung di grup kelas, apa yang bisa kamu lakukan?</li>
-              <li>Apa perbedaan antara mengkritik karya dengan merundung orangnya?</li>
+              <li>Apa perbedaan antara mengkritik karya/pendapat dengan merundung orangnya?</li>
             </ul>
           </div>
         </div>
 
         <div class="summary-actions">
           <button type="button" class="btn-primary btn-lg" id="btnPlayAgain">
-            ↺ Main Ulang &amp; Eksplorasi Pilihan Lain
+            ↺ Ulangi Kasus Ini
+          </button>
+          <button type="button" class="btn-secondary btn-lg" id="btnChooseOtherCase">
+            📚 Pilih Kasus Lain
           </button>
         </div>
       </section>
     </main>
   </div>
 
+  <script src="cases.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

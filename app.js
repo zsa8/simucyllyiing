@@ -1,498 +1,7 @@
 /**
- * RuangKomentar — Simulasi Interaktif 1 Skenario Lurus (4 Titik Keputusan)
+ * RuangKomentar — Simulasi Interaktif Multi-Kasus (5 Titik Keputusan per Kasus)
  * Dirancang untuk dipandu guru di depan kelas maupun dimainkan mandiri oleh siswa tanpa login.
  */
-
-const STAGES = [
-  {
-    id: 1,
-    topic: "Tahap 1: Cemoohan Awal",
-    questionTitle: "Ejekan pertama mulai muncul di kolom komentar",
-    context:
-      "Rafi baru saja mengunggah video latihan presentasinya. Belum lima menit, dua komentar mengejek penampilannya muncul dan mulai mendapat reaksi tawa.",
-    teacherPrompt:
-      "Pertanyaan untuk kelas: \"Apakah komentar seperti 'muka tegang' atau 'ngakak' termasuk candaan biasa atau sudah mengarah ke perundungan? Bagaimana perasaan Rafi saat membacanya?\"",
-    stats: { likes: 14, comments: 3, moodLabel: "Suasana: Mulai Memanas", moodClass: "mood-warn" },
-    comments: [
-      {
-        author: "Dika Pratama",
-        initials: "DP",
-        avatarClass: "avatar-bystander",
-        text: "Semangat Raf! Desain posternya keren, tinggal latihan intonasi aja biar makin mantap 👍",
-        reactions: "❤️ 4",
-        isNew: false
-      },
-      {
-        author: "Aldi_X7",
-        initials: "AX",
-        avatarClass: "avatar-bully1",
-        text: "Wkwk suaranya gemeter banget, muka tegang gitu kayak kanebo kering 😂 Mending gausah ikut lomba deh daripada malu-maluin.",
-        reactions: "😂 6",
-        isNew: true
-      },
-      {
-        author: "Reno_K",
-        initials: "RK",
-        avatarClass: "avatar-bully2",
-        text: "Bener banget, ngakak liatnya 🤣",
-        reactions: "😂 3",
-        isNew: true
-      }
-    ],
-    choices: [
-      {
-        key: "diamkan",
-        icon: "😶",
-        label: "Diamkan",
-        title: "Diamkan & lewati saja",
-        desc: "Tidak berkomentar apa-apa karena merasa itu bukan urusanmu.",
-        impactLabel: "Bystander Pasif (Membiarkan)",
-        impactTone: "neutral",
-        outcomeComment: {
-          author: "Situasi Utas (Kamu memilih diam)",
-          initials: "•••",
-          avatarClass: "avatar-bystander",
-          text: "Tidak ada yang menegur. Komentar ejekan Aldi mendapat tambahan 5 reaksi tawa karena dianggap lucu oleh pembaca lain.",
-          reactions: "😂 +5"
-        },
-        consequence:
-          "Pelaku merasa ejekannya diterima dan lucu. Rafi yang membaca komentar hanya melihat deretan tawa tanpa ada teman yang membela di momen kritis tersebut.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Harassment / Pelecehan)",
-        cyberbullyingReason:
-          "Merendahkan penampilan, suara, dan usaha seseorang di ruang publik digital bukan sekadar kritik karya, melainkan pelecehan (harassment). Kritik membangun membahas isi poster, bukan menyerang fisik atau mental pembuatnya.",
-        attitudeLesson:
-          "Sikapmu: Diam sebagai penonton pasif sering dianggap sebagai persetujuan diam-diam oleh pelaku, sehingga perundungan berisiko berlanjut ke tahap yang lebih kasar."
-      },
-      {
-        key: "nimbrung",
-        icon: "😏",
-        label: "Ikut Nimbrung",
-        title: "Ikut nimbrung tertawa",
-        desc: "Membalas komentar Aldi dengan emoji tertawa supaya terlihat akrab.",
-        impactLabel: "Memperparah Perundungan",
-        impactTone: "danger",
-        outcomeComment: {
-          author: "Kamu (Siswa)",
-          initials: "KM",
-          avatarClass: "avatar-bully2",
-          text: "Hahaha iya nih ngakak banget liat ekspresinya 😂😂",
-          reactions: "😂 4"
-        },
-        consequence:
-          "Komentarmu membuat efek kerumunan (pile-on). Dua teman lain ikut menertawakan, dan Rafi langsung berhenti membalas komentar positif dari Dika.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Efek Kerumunan / Pile-On)",
-        cyberbullyingReason:
-          "Ikut menertawakan ejekan di media sosial memperbesar jumlah pelaku dan membuat korban merasa dikeroyok secara sosial. Di dunia digital, satu balasan 'wkwk' bisa terasa sangat menyakitkan karena dilihat banyak orang sekaligus.",
-        attitudeLesson:
-          "Sikapmu: Meski merasa hanya ikut bercanda, ikut nimbrung menjadikanmu bagian dari pelaku perundungan (bully)."
-      },
-      {
-        key: "bela",
-        icon: "🛡️",
-        label: "Bela Korban",
-        title: "Bela Rafi dengan komentar positif",
-        desc: "Menulis dukungan untuk karya Rafi dan mengingatkan agar komentar tetap sopan.",
-        impactLabel: "Melindungi & Menenangkan",
-        impactTone: "safe",
-        outcomeComment: {
-          author: "Kamu (Siswa)",
-          initials: "KM",
-          avatarClass: "avatar-student",
-          text: "Wajar kok grogi saat latihan, aku aja belum tentu berani tampil. Tetap semangat Raf, postermu pesannya bagus!",
-          reactions: "❤️ 7"
-        },
-        consequence:
-          "Komentarmu memecah dominasi ejekan. Beberapa siswa lain mulai berani menekan tombol suka pada dukunganmu, dan Rafi merasa tidak sendirian.",
-        cyberbullyingTitle: "Kenapa Ejekan Awal Tetap Termasuk Cyberbullying?",
-        cyberbullyingReason:
-          "Menyerang rasa percaya diri seseorang dengan kata-kata merendahkan di kolom komentar publik termasuk bentuk pelecehan verbal digital (harassment). Dampaknya bertahan lama karena komentar tertulis bisa dibaca berulang kali.",
-        attitudeLesson:
-          "Sikapmu: Menjadi upstander (pembela) tanpa membalas dengan kata kasar membantu meredam perundungan dan menguatkan mental korban."
-      },
-      {
-        key: "laporkan",
-        icon: "🚩",
-        label: "Laporkan",
-        title: "Laporkan komentar & simpan tangkapan layar",
-        desc: "Menekan tombol lapor pada komentar mengejek agar ditinjau admin/guru.",
-        impactLabel: "Tindakan Preventif Tepat",
-        impactTone: "report",
-        outcomeComment: {
-          author: "Sistem Moderasi",
-          initials: "⚙️",
-          avatarClass: "avatar-system",
-          text: "Laporan diterima. Komentar dari @Aldi_X7 ditandai untuk peninjauan dan catatan bukti tersimpan.",
-          reactions: "🛡️ Terlapor"
-        },
-        consequence:
-          "Sistem menandai komentar negatif tersebut. Meskipun diskusi publik belum tentu langsung berhenti detik itu juga, sudah ada jejak pelaporan resmi untuk mencegah eskalasi.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Harassment)",
-        cyberbullyingReason:
-          "Komentar yang mempermalukan orang lain secara terbuka termasuk pelecehan digital. Mengkritik karya berbeda dengan merendahkan pribadi seseorang di depan umum.",
-        attitudeLesson:
-          "Sikapmu: Melaporkan sejak awal mencegah pelaku merasa bebas bertindak. Akan lebih kuat lagi jika dibarengi dukungan singkat untuk Rafi."
-      }
-    ]
-  },
-  {
-    id: 2,
-    topic: "Tahap 2: Penyebaran Fitnah",
-    questionTitle: "Utas makin panas: muncul gosip dan ajakan mengucilkan",
-    context:
-      "Beberapa menit kemudian, utas komentar tidak lagi hanya soal video. Akun lain mulai menyebar rumor tidak berdasar dan mengajak siswa lain menjauhi Rafi.",
-    teacherPrompt:
-      "Pertanyaan untuk kelas: \"Apa bedanya mengejek penampilan (Tahap 1) dengan menyebar gosip dan mengajak orang menjauhi korban (Tahap 2)?\"",
-    stats: { likes: 16, comments: 7, moodLabel: "Suasana: Memanas & Mengucilkan", moodClass: "mood-hot" },
-    comments: [
-      {
-        author: "Aldi_X7",
-        initials: "AX",
-        avatarClass: "avatar-bully1",
-        text: "Lagian denger-denger dia lolos seleksi kelas juga karena nyontek ide dari internet deh 👀",
-        reactions: "😮 5 • 😂 4",
-        isNew: true
-      },
-      {
-        author: "Nadia_M8",
-        initials: "NM",
-        avatarClass: "avatar-bully2",
-        text: "Seriusan? Pantesan! Besok jangan ada yang mau satu kelompok sama dia lagi ya, bikin malu kelas aja @anak8b",
-        reactions: "👍 4",
-        isNew: true
-      }
-    ],
-    choices: [
-      {
-        key: "diamkan",
-        icon: "😶",
-        label: "Diamkan",
-        title: "Diamkan karena takut ikut disasar",
-        desc: "Memilih tidak ikut campur karena khawatir nanti ikut dimusuhi akun-akun itu.",
-        impactLabel: "Korban Semakin Terisolasi",
-        impactTone: "neutral",
-        outcomeComment: {
-          author: "Situasi Utas (Kamu memilih diam)",
-          initials: "•••",
-          avatarClass: "avatar-bystander",
-          text: "Rumor tentang 'nyontek' mulai dipercaya oleh siswa dari kelas lain karena tidak ada satu pun yang meluruskan.",
-          reactions: "👀 +8 melihat"
-        },
-        consequence:
-          "Kebohongan yang tidak dibantah di kolom komentar sering dianggap sebagai fakta oleh pembaca lain. Rafi mulai mendapat tatapan curiga dari teman seangkatannya.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Denigration & Exclusion)",
-        cyberbullyingReason:
-          "Menyebarkan gosip atau tuduhan palsu untuk merusak reputasi seseorang disebut denigration (pencemaran nama baik), sedangkan mengajak orang lain menjauhi korban disebut exclusion (pengucilan sosial).",
-        attitudeLesson:
-          "Sikapmu: Wajar merasa takut menjadi sasaran berikutnya. Namun jika terus diam, kamu tetap bisa membantu lewat jalur aman seperti melapor ke guru tanpa harus berdebat di komentar."
-      },
-      {
-        key: "nimbrung",
-        icon: "😏",
-        label: "Ikut Nimbrung",
-        title: "Ikut menyebarkan rumor & tag teman",
-        desc: "Membalas komentar Nadia sambil menandai teman lain agar ikut membaca gosipnya.",
-        impactLabel: "Memperluas Fitnah",
-        impactTone: "danger",
-        outcomeComment: {
-          author: "Kamu (Siswa)",
-          initials: "KM",
-          avatarClass: "avatar-bully2",
-          text: "Waduh beneran nih? @fajar_8c @sinta_8a liat deh rame nih 👀",
-          reactions: "😮 6"
-        },
-        consequence:
-          "Tuduhan palsu langsung menyebar ke kelas lain. Jumlah penonton melonjak tajam dan banyak yang ikut menghakimi Rafi tanpa tahu kebenarannya.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Denigration & Pengucilan Massal)",
-        cyberbullyingReason:
-          "Menandai (tag) orang lain pada komentar fitnah mempercepat penyebaran pencemaran nama baik (denigration) dan memperluas pengucilan (exclusion). Tanpa bukti, menyebarkan gosip di internet melukai kehormatan seseorang.",
-        attitudeLesson:
-          "Sikapmu: Rasa penasaran dengan men-tag teman justru menjadi bensin yang memperbesar kebakaran di kolom komentar."
-      },
-      {
-        key: "bela",
-        icon: "🛡️",
-        label: "Bela Korban",
-        title: "Luruskan fakta & tolak pengucilan",
-        desc: "Menegaskan bahwa menuduh tanpa bukti itu tidak adil dan mendukung Rafi tetap berkarya.",
-        impactLabel: "Melawan Fitnah dengan Fakta",
-        impactTone: "safe",
-        outcomeComment: {
-          author: "Kamu (Siswa)",
-          initials: "KM",
-          avatarClass: "avatar-student",
-          text: "Jangan asal nuduh tanpa bukti dong. Kemarin aku lihat sendiri Rafi bikin posternya dari nol di lab sekolah. Nggak adil ngajak musuhan begini.",
-          reactions: "❤️ 9"
-        },
-        consequence:
-          "Pembaca lain mulai ragu terhadap rumor yang disebar Aldi dan Nadia. Beberapa teman sekelas ikut mengonfirmasi bahwa Rafi memang mengerjakan karyanya sendiri.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Denigration & Exclusion)",
-        cyberbullyingReason:
-          "Tuduhan palsu untuk menjatuhkan nama baik (denigration) dan ajakan memboikot teman (exclusion) adalah bentuk cyberbullying yang sangat merusak karena mengancam hubungan sosial korban di sekolah nyata.",
-        attitudeLesson:
-          "Sikapmu: Klarifikasi yang tenang dan berbasis fakta sangat efektif menghentikan penyebaran hoaks dan fitnah."
-      },
-      {
-        key: "laporkan",
-        icon: "🚩",
-        label: "Laporkan",
-        title: "Screenshot bukti fitnah & laporkan ke wali kelas/BK",
-        desc: "Menyimpan bukti tuduhan palsu dan melaporkannya ke platform serta guru pembina.",
-        impactLabel: "Penanganan Berbasis Bukti",
-        impactTone: "report",
-        outcomeComment: {
-          author: "Sistem & Catatan Bukti",
-          initials: "⚙️",
-          avatarClass: "avatar-system",
-          text: "Komentar fitnah & pengucilan dilaporkan ke admin sekolah. Tangkapan layar tersimpan sebagai bukti klarifikasi.",
-          reactions: "🛡️ Bukti Aman"
-        },
-        consequence:
-          "Sekolah memiliki bukti tertulis mengenai siapa yang memulai fitnah dan ajakan mengucilkan. Ini memudahkan guru meluruskan masalah sebelum menyebar ke luar kelas.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Denigration & Exclusion)",
-        cyberbullyingReason:
-          "Menyebar rumor tanpa bukti dan memprovokasi orang lain untuk mengucilkan korban termasuk pelanggaran etika digital dan aturan sekolah tentang perundungan.",
-        attitudeLesson:
-          "Sikapmu: Menyimpan tangkapan layar (screenshot) sangat penting karena pelaku sering menghapus komentarnya saat ketahuan."
-      }
-    ]
-  },
-  {
-    id: 3,
-    topic: "Tahap 3: Meme & Ancaman",
-    questionTitle: "Pelaku membuat meme dari wajah Rafi dan mengancam menyebarkannya",
-    context:
-      "Situasi makin berbahaya. Tanpa izin, wajah Rafi di video di-screenshot menjadi stiker meme ejekan, disertai ancaman akan disebar ke grup angkatan dan diincar besok di sekolah.",
-    teacherPrompt:
-      "Pertanyaan untuk kelas: \"Kenapa mengambil foto orang lalu menjadikannya stiker/meme tanpa izin untuk ditertawakan itu berbahaya, walau pelakunya bilang 'cuma stiker bercandaan'?\"",
-    stats: { likes: 16, comments: 11, moodLabel: "Suasana: Berbahaya & Mengancam", moodClass: "mood-hot" },
-    comments: [
-      {
-        author: "Reno_K",
-        initials: "RK",
-        avatarClass: "avatar-bully2",
-        text: "Wkwk udah gue screenshot muka paniknya, bentar lagi jadi stiker WA biar satu angkatan punya koleksinya 🤣",
-        reactions: "😂 7",
-        isNew: true
-      },
-      {
-        author: "Aldi_X7",
-        initials: "AX",
-        avatarClass: "avatar-bully1",
-        text: "Kirim ke grup angkatan aja! Awas aja besok masuk kelas masih sok ikut lomba, kita sorakin rame-rame.",
-        reactions: "🔥 3",
-        isNew: true
-      }
-    ],
-    choices: [
-      {
-        key: "diamkan",
-        icon: "😶",
-        label: "Diamkan",
-        title: "Diamkan saja, anggap cuma gertakan",
-        desc: "Menganggap ancaman di komentar tidak serius dan menunggu besok lihat situasinya.",
-        impactLabel: "Risiko Terbawa ke Dunia Nyata",
-        impactTone: "neutral",
-        outcomeComment: {
-          author: "Situasi Utas (Kamu memilih diam)",
-          initials: "•••",
-          avatarClass: "avatar-bystander",
-          text: "Tidak ada peringatan sama sekali. Stiker wajah Rafi mulai beredar di salah satu grup chat kelas.",
-          reactions: "⚠️ Tersebar"
-        },
-        consequence:
-          "Karena tidak ada yang menahan atau melapor, perundungan digital mulai merembet ke grup pesan instan dan berpotensi memicu perundungan langsung di sekolah besok pagi.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Outing & Cyber-Intimidation)",
-        cyberbullyingReason:
-          "Mengambil dan menyebarkan gambar seseorang untuk mempermalukan tanpa persetujuan (outing/mempermalukan secara visual) serta menuliskan ancaman ('awas besok masuk kelas') adalah pelanggaran serius yang bisa melanggar hukum dan aturan sekolah.",
-        attitudeLesson:
-          "Sikapmu: Ancaman yang merembet ke dunia nyata tidak boleh didiamkan. Diam pada tahap ini membahayakan keselamatan emosional dan fisik korban."
-      },
-      {
-        key: "nimbrung",
-        icon: "😏",
-        label: "Ikut Nimbrung",
-        title: "Minta dikirimi stikernya juga",
-        desc: "Membalas 'Bagi stikernya dong bro' supaya tidak ketinggalan tren grup.",
-        impactLabel: "Ikut Menyebarkan Konten Perundungan",
-        impactTone: "danger",
-        outcomeComment: {
-          author: "Kamu (Siswa)",
-          initials: "KM",
-          avatarClass: "avatar-bully2",
-          text: "Bagi stikernya dong bro buat koleksi 😂",
-          reactions: "😂 3"
-        },
-        consequence:
-          "Permintaanmu mendorong Reno benar-benar menyebarkan stiker ejekan itu ke lebih banyak grup. Jejak digital wajah Rafi jadi sulit ditarik kembali.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Penyebaran Konten Tanpa Izin)",
-        cyberbullyingReason:
-          "Menyimpan, meminta, dan meneruskan stiker atau meme yang mempermalukan teman termasuk memperpanjang siklus cyberbullying. Sekali gambar tersebar di grup chat, korban akan terus teringat rasa malunya.",
-        attitudeLesson:
-          "Sikapmu: Mengoleksi atau meneruskan meme teman tanpa izin bukan candaan, melainkan ikut menyakiti martabatnya."
-      },
-      {
-        key: "bela",
-        icon: "🛡️",
-        label: "Bela Korban",
-        title: "Tegur keras soal izin privasi & temani Rafi",
-        desc: "Mengingatkan bahwa menyebar foto tanpa izin dan mengancam itu salah, lalu hubungi Rafi via DM.",
-        impactLabel: "Perlindungan Nyata untuk Korban",
-        impactTone: "safe",
-        outcomeComment: {
-          author: "Kamu (Siswa)",
-          initials: "KM",
-          avatarClass: "avatar-student",
-          text: "Stop! Ngambil foto orang jadi stiker tanpa izin terus ngancam besok mau nyorakin itu udah kelewatan dan termasuk perundungan. Hapus sebelum makin panjang.",
-          reactions: "❤️ 8 • 👍 5"
-        },
-        consequence:
-          "Nada tegasmu membuat sebagian penonton sadar batas antara bercanda dan ancaman. Di pesan pribadi, Rafi berterima kasih karena merasa masih ada teman yang peduli padanya.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Privasi & Intimidasi)",
-        cyberbullyingReason:
-          "Mengubah wajah seseorang menjadi meme penghinaan tanpa izin melanggar privasi, sementara mengancam akan mempermalukan di kelas adalah bentuk intimidasi (cyberthreats).",
-        attitudeLesson:
-          "Sikapmu: Menetapkan batas yang jelas ('ini sudah kelewatan') membantu menyadarkan pelaku dan memberi rasa aman bagi korban."
-      },
-      {
-        key: "laporkan",
-        icon: "🚩",
-        label: "Laporkan",
-        title: "Laporkan ancaman ke Guru BK & blokir/report akun",
-        desc: "Mengambil bukti screenshot ancaman dan segera melaporkannya ke orang dewasa tepercaya.",
-        impactLabel: "Langkah Keselamatan Kritis",
-        impactTone: "report",
-        outcomeComment: {
-          author: "Laporan Darurat Sekolah",
-          initials: "⚙️",
-          avatarClass: "avatar-system",
-          text: "Bukti ancaman dan rencana penyebaran stiker telah diteruskan ke Guru BK dan wali kelas untuk ditindaklanjuti sebelum jam masuk sekolah.",
-          reactions: "🛡️ Ditindaklanjuti"
-        },
-        consequence:
-          "Guru BK segera mengetahui adanya ancaman yang menyasar Rafi besok di sekolah. Tindakan pencegahan dapat dilakukan sebelum perundungan fisik/verbal di kelas terjadi.",
-        cyberbullyingTitle: "Kenapa Ini Termasuk Cyberbullying? (Ancaman & Pelanggaran Privasi)",
-        cyberbullyingReason:
-          "Mengancam korban dan menyebarkan gambar memalukan tanpa izin adalah perundungan tingkat lanjut yang berdampak langsung pada rasa aman siswa di sekolah.",
-        attitudeLesson:
-          "Sikapmu: Ketika ada unsur ancaman dan penyebaran foto tanpa izin, melibatkan guru BK, wali kelas, atau orang tua adalah langkah paling tepat dan bertanggung jawab."
-      }
-    ]
-  },
-  {
-    id: 4,
-    topic: "Tahap 4: Titik Kritis Korban",
-    questionTitle: "Rafi muncul di kolom komentar dan berniat mundur dari lomba",
-    context:
-      "Tekanan beruntun membuat Rafi terpukul. Ia menulis komentar perpisahan dengan nada menyalahkan diri sendiri. Ini adalah kesempatan terakhir menentukan bagaimana akhir utas ini.",
-    teacherPrompt:
-      "Pertanyaan untuk kelas: \"Perhatikan kalimat Rafi: ia jadi menyalahkan dirinya sendiri. Mengapa korban cyberbullying sering merasa malu dan ingin mundur? Apa yang paling ia butuhkan sekarang?\"",
-    stats: { likes: 15, comments: 14, moodLabel: "Suasana: Kritis — Korban Tertekan", moodClass: "mood-hot" },
-    comments: [
-      {
-        author: "Rafi Pratama",
-        initials: "RP",
-        avatarClass: "avatar-victim",
-        text: "Maaf kalau videoku bikin malu kelas dan ganggu kalian. Posternya nanti aku hapus aja, kayaknya aku mundur dari lomba besok...",
-        reactions: "😢 4",
-        isNew: true
-      }
-    ],
-    choices: [
-      {
-        key: "diamkan",
-        icon: "😶",
-        label: "Diamkan",
-        title: "Tutup aplikasi tanpa merespons",
-        desc: "Merasa kasihan dalam hati, tetapi memilih tidak mengirim pesan apa pun ke Rafi.",
-        impactLabel: "Korban Mundur dalam Kesendirian",
-        impactTone: "neutral",
-        outcomeComment: {
-          author: "Status Postingan",
-          initials: "•••",
-          avatarClass: "avatar-bystander",
-          text: "10 menit kemudian, Rafi menghapus postingan video latihannya dan keluar dari grup persiapan lomba.",
-          reactions: "Postingan dihapus"
-        },
-        consequence:
-          "Rafi merasa seluruh kelas setuju dengan para perundung. Ia kehilangan kesempatan mengikuti lomba yang sudah ia persiapkan dengan kerja keras.",
-        cyberbullyingTitle: "Dampak Akhir Cyberbullying: Penarikan Diri & Hilangnya Rasa Percaya Diri",
-        cyberbullyingReason:
-          "Cyberbullying sering membuat korban menarik diri dari aktivitas positif, merasa tidak berharga, bahkan enggan masuk sekolah karena rasa malu yang ditimbulkan ruang publik digital.",
-        attitudeLesson:
-          "Sikapmu: Simpati dalam hati tidak terbaca oleh korban. Satu kalimat dukungan darimu sebenarnya bisa sangat berarti di saat seperti ini."
-      },
-      {
-        key: "nimbrung",
-        icon: "😏",
-        label: "Ikut Nimbrung",
-        title: "Balas sinis 'Ya bagus deh kalau sadar diri'",
-        desc: "Menulis komentar yang seolah membenarkan keputusan Rafi untuk mundur.",
-        impactLabel: "Luka Psikologis Mendalam",
-        impactTone: "danger",
-        outcomeComment: {
-          author: "Kamu (Siswa)",
-          initials: "KM",
-          avatarClass: "avatar-bully1",
-          text: "Iya mending mundur aja daripada nanti kalah bikin malu sekolah.",
-          reactions: "💔"
-        },
-        consequence:
-          "Rafi langsung menonaktifkan akunnya. Kalimat penutup yang menyakitkan itu memperkuat keyakinannya bahwa dirinya memang tidak pantas tampil.",
-        cyberbullyingTitle: "Dampak Akhir Cyberbullying: Trauma Sosial & Penurunan Mental",
-        cyberbullyingReason:
-          "Menyalahkan korban (victim blaming) saat ia sudah tertekan memperberat beban psikologisnya. Korban bisa mengalami kecemasan berkepanjangan dan takut bersosialisasi.",
-        attitudeLesson:
-          "Sikapmu: Kata-kata tajam saat seseorang sedang jatuh meninggalkan luka emosional yang jauh lebih dalam daripada yang terlihat di layar."
-      },
-      {
-        key: "bela",
-        icon: "🛡️",
-        label: "Bela Korban",
-        title: "Kuatkan Rafi & ajak teman lain memberi dukungan",
-        desc: "Meminta Rafi jangan hapus postingan, menegaskan ia tidak bersalah, dan tetap maju lomba.",
-        impactLabel: "Memulihkan Kepercayaan Diri",
-        impactTone: "safe",
-        outcomeComment: {
-          author: "Kamu (Siswa)",
-          initials: "KM",
-          avatarClass: "avatar-student",
-          text: "Jangan mundur Raf! Kamu nggak salah apa-apa. Yang salah itu komentar jahatnya. Besok aku dan teman-teman dukung kamu pas lomba!",
-          reactions: "❤️ 15"
-        },
-        consequence:
-          "Komentar dukungan mulai membanjiri utas. Rafi mengurungkan niatnya menghapus karya dan membalas dengan ucapan terima kasih yang lega.",
-        cyberbullyingTitle: "Bagaimana Dukungan Menghentikan Efek Cyberbullying?",
-        cyberbullyingReason:
-          "Penelitian literasi digital menunjukkan bahwa dukungan satu atau dua teman sebaya sudah cukup untuk menurunkan rasa terisolasi korban dan memutus dominasi pelaku.",
-        attitudeLesson:
-          "Sikapmu: Kehadiranmu sebagai teman yang membela mengembalikan keberanian Rafi untuk tetap berkarya."
-      },
-      {
-        key: "laporkan",
-        icon: "🚩",
-        label: "Laporkan",
-        title: "Hubungi Rafi secara pribadi & dampingi lapor ke Guru BK",
-        desc: "Mengajak Rafi menyimpan semua bukti lalu mendampinginya melapor ke wali kelas/BK.",
-        impactLabel: "Pemulihan & Penyelesaian Tuntas",
-        impactTone: "report",
-        outcomeComment: {
-          author: "Tindak Lanjut Sekolah",
-          initials: "⚙️",
-          avatarClass: "avatar-system",
-          text: "Kamu mendampingi Rafi menyerahkan bukti tangkapan layar ke Guru BK. Pelaku dipanggil untuk pembinaan dan postingan negatif diturunkan.",
-          reactions: "🛡️ Kasus Ditangani"
-        },
-        consequence:
-          "Masalah tidak berhenti sebagai drama media sosial. Guru BK memberikan pendampingan bagi Rafi dan pembinaan tegas bagi pelaku agar tidak terulang.",
-        cyberbullyingTitle: "Mengapa Pendampingan & Pelaporan Itu Kunci?",
-        cyberbullyingReason:
-          "Korban cyberbullying sering takut melapor sendirian karena khawatir tidak dipercaya atau dianggap 'baper'. Pendampingan teman membuat korban berani mencari bantuan resmi.",
-        attitudeLesson:
-          "Sikapmu: Mendampingi teman melapor adalah bentuk solidaritas tertinggi yang menyelesaikan masalah hingga ke akarnya."
-      }
-    ]
-  }
-];
 
 const ATTITUDE_SUMMARY_META = {
   diamkan: { label: "Diamkan", chipClass: "chip-neutral", protective: false },
@@ -502,6 +11,7 @@ const ATTITUDE_SUMMARY_META = {
 };
 
 const state = {
+  selectedCaseIndex: 0,
   currentStageIndex: 0,
   teacherMode: false,
   projectorMode: false,
@@ -513,18 +23,32 @@ const state = {
 // DOM References
 const el = {
   introScreen: document.getElementById("introScreen"),
+  caseGrid: document.getElementById("caseGrid"),
+  caseCountBadge: document.getElementById("caseCountBadge"),
+
   scenarioScreen: document.getElementById("scenarioScreen"),
   summaryScreen: document.getElementById("summaryScreen"),
   progressWrap: document.getElementById("progressWrap"),
+  progressCaseTitle: document.getElementById("progressCaseTitle"),
   progressText: document.getElementById("progressText"),
   stageTopicText: document.getElementById("stageTopicText"),
   progressSteps: document.getElementById("progressSteps"),
 
-  btnStart: document.getElementById("btnStart"),
   btnTeacherMode: document.getElementById("btnTeacherMode"),
   btnProjectorMode: document.getElementById("btnProjectorMode"),
   btnRestartTop: document.getElementById("btnRestartTop"),
   btnPlayAgain: document.getElementById("btnPlayAgain"),
+  btnChooseOtherCase: document.getElementById("btnChooseOtherCase"),
+
+  postAvatar: document.getElementById("postAvatar"),
+  postAuthorName: document.getElementById("postAuthorName"),
+  postHandle: document.getElementById("postHandle"),
+  postTime: document.getElementById("postTime"),
+  postBadge: document.getElementById("postBadge"),
+  postText: document.getElementById("postText"),
+  postMediaIcon: document.getElementById("postMediaIcon"),
+  postMediaTitle: document.getElementById("postMediaTitle"),
+  postMediaSubtitle: document.getElementById("postMediaSubtitle"),
 
   likeCount: document.getElementById("likeCount"),
   commentCount: document.getElementById("commentCount"),
@@ -550,22 +74,91 @@ const el = {
   btnTryOther: document.getElementById("btnTryOther"),
   btnNextStage: document.getElementById("btnNextStage"),
 
+  summaryCaseLabel: document.getElementById("summaryCaseLabel"),
   summaryHeadline: document.getElementById("summaryHeadline"),
   summarySubtitle: document.getElementById("summarySubtitle"),
   summaryStats: document.getElementById("summaryStats"),
   timelineList: document.getElementById("timelineList")
 };
 
+function getActiveCase() {
+  return CASES[state.selectedCaseIndex];
+}
+
+function getActiveStages() {
+  return getActiveCase().stages;
+}
+
 function init() {
-  el.btnStart.addEventListener("click", startScenario);
+  renderCaseSelector();
+
   el.btnRestartTop.addEventListener("click", resetToIntro);
-  el.btnPlayAgain.addEventListener("click", startScenario);
+  el.btnPlayAgain.addEventListener("click", () => startCase(state.selectedCaseIndex));
+  el.btnChooseOtherCase.addEventListener("click", resetToIntro);
 
   el.btnTeacherMode.addEventListener("click", toggleTeacherMode);
   el.btnProjectorMode.addEventListener("click", toggleProjectorMode);
 
   el.btnTryOther.addEventListener("click", reopenChoicesForCurrentStage);
   el.btnNextStage.addEventListener("click", goToNextStage);
+}
+
+function renderCaseSelector() {
+  el.caseCountBadge.textContent = `${CASES.length} Kasus Tersedia`;
+  el.caseGrid.innerHTML = "";
+
+  CASES.forEach((caseItem, index) => {
+    const card = document.createElement("article");
+    card.className = "case-card";
+
+    const top = document.createElement("div");
+
+    const topRow = document.createElement("div");
+    topRow.className = "case-card-top";
+
+    const category = document.createElement("span");
+    category.className = "case-category";
+    category.textContent = caseItem.category;
+
+    const stagesPill = document.createElement("span");
+    stagesPill.className = "case-stages-pill";
+    stagesPill.textContent = `Kasus ${index + 1} • ${caseItem.stages.length} Titik Keputusan`;
+
+    topRow.appendChild(category);
+    topRow.appendChild(stagesPill);
+
+    const title = document.createElement("h4");
+    title.className = "case-card-title";
+    title.textContent = caseItem.title;
+
+    const desc = document.createElement("p");
+    desc.className = "case-card-desc";
+    desc.textContent = caseItem.summary;
+
+    top.appendChild(topRow);
+    top.appendChild(title);
+    top.appendChild(desc);
+
+    const bottom = document.createElement("div");
+    bottom.className = "case-card-meta";
+
+    const character = document.createElement("span");
+    character.className = "case-character";
+    character.textContent = `Tokoh: ${caseItem.post.author} (${caseItem.post.handle})`;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-primary case-play-btn";
+    btn.textContent = "Mainkan Kasus Ini →";
+    btn.addEventListener("click", () => startCase(index));
+
+    bottom.appendChild(character);
+    bottom.appendChild(btn);
+
+    card.appendChild(top);
+    card.appendChild(bottom);
+    el.caseGrid.appendChild(card);
+  });
 }
 
 function toggleTeacherMode() {
@@ -580,10 +173,13 @@ function toggleProjectorMode() {
   document.body.classList.toggle("projector-mode", state.projectorMode);
 }
 
-function startScenario() {
+function startCase(caseIndex) {
+  state.selectedCaseIndex = caseIndex;
   state.currentStageIndex = 0;
   state.recordedChoices = {};
   state.activeChoice = null;
+
+  renderPostHeader();
 
   el.introScreen.classList.add("hidden");
   el.summaryScreen.classList.add("hidden");
@@ -592,6 +188,20 @@ function startScenario() {
   el.btnRestartTop.classList.remove("hidden");
 
   renderStage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderPostHeader() {
+  const { post } = getActiveCase();
+  el.postAvatar.textContent = post.initials;
+  el.postAuthorName.textContent = post.author;
+  el.postHandle.textContent = post.handle;
+  el.postTime.textContent = post.time;
+  el.postBadge.textContent = post.badge;
+  el.postText.textContent = post.text;
+  el.postMediaIcon.textContent = post.mediaIcon;
+  el.postMediaTitle.textContent = post.mediaTitle;
+  el.postMediaSubtitle.textContent = post.mediaSubtitle;
 }
 
 function resetToIntro() {
@@ -604,27 +214,36 @@ function resetToIntro() {
   el.progressWrap.classList.add("hidden");
   el.btnRestartTop.classList.add("hidden");
   el.introScreen.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderProgress() {
+  const activeCase = getActiveCase();
+  const stages = activeCase.stages;
   const idx = state.currentStageIndex;
-  const stage = STAGES[idx];
+  const stage = stages[idx];
 
-  el.progressText.textContent = `Titik Keputusan ${idx + 1} dari ${STAGES.length}`;
+  el.progressCaseTitle.textContent = activeCase.title;
+  el.progressText.textContent = `Titik Keputusan ${idx + 1} dari ${stages.length}`;
   el.stageTopicText.textContent = stage.topic;
+  el.progressSteps.setAttribute("aria-valuemax", String(stages.length));
   el.progressSteps.setAttribute("aria-valuenow", String(idx + 1));
 
-  const dots = el.progressSteps.querySelectorAll(".progress-dot");
-  const lines = el.progressSteps.querySelectorAll(".progress-line");
-
-  dots.forEach((dot, i) => {
-    dot.classList.remove("active", "done");
+  el.progressSteps.innerHTML = "";
+  stages.forEach((_, i) => {
+    const dot = document.createElement("div");
+    dot.className = "progress-dot";
     if (i < idx) dot.classList.add("done");
     else if (i === idx) dot.classList.add("active");
-  });
+    dot.textContent = String(i + 1);
+    el.progressSteps.appendChild(dot);
 
-  lines.forEach((line, i) => {
-    line.classList.toggle("done", i < idx);
+    if (i < stages.length - 1) {
+      const line = document.createElement("div");
+      line.className = "progress-line";
+      if (i < idx) line.classList.add("done");
+      el.progressSteps.appendChild(line);
+    }
   });
 }
 
@@ -689,11 +308,12 @@ function createCommentElement(comment, options = {}) {
 
 function renderCommentThread(outcomeChoice = null) {
   el.commentList.innerHTML = "";
+  const stages = getActiveStages();
   const idx = state.currentStageIndex;
 
   // Tampilkan seluruh komentar dari tahap sebelumnya (meredupkan yang lama agar fokus ke momen saat ini)
   for (let s = 0; s <= idx; s++) {
-    const stageData = STAGES[s];
+    const stageData = stages[s];
     const isPastStage = s < idx;
     stageData.comments.forEach((c) => {
       el.commentList.appendChild(createCommentElement(c, { isOld: isPastStage }));
@@ -712,7 +332,8 @@ function renderCommentThread(outcomeChoice = null) {
 }
 
 function renderStage() {
-  const stage = STAGES[state.currentStageIndex];
+  const stages = getActiveStages();
+  const stage = stages[state.currentStageIndex];
   state.activeChoice = null;
 
   renderProgress();
@@ -730,7 +351,7 @@ function renderStage() {
   renderCommentThread(null);
 
   // Render decision prompt
-  el.checkpointLabel.textContent = `Titik Keputusan ${stage.id} dari ${STAGES.length}`;
+  el.checkpointLabel.textContent = `Titik Keputusan ${stage.id} dari ${stages.length}`;
   el.scenarioQuestionTitle.textContent = stage.questionTitle;
   el.scenarioContext.textContent = stage.context;
 
@@ -771,7 +392,8 @@ function renderStage() {
 }
 
 function handleSelectChoice(choice) {
-  const stage = STAGES[state.currentStageIndex];
+  const stages = getActiveStages();
+  const stage = stages[state.currentStageIndex];
   state.activeChoice = choice;
 
   // Catat pilihan pertama di tiap tahap untuk ringkasan akhir
@@ -800,7 +422,7 @@ function handleSelectChoice(choice) {
   el.cyberbullyingReason.textContent = choice.cyberbullyingReason;
   el.attitudeLesson.textContent = choice.attitudeLesson;
 
-  const isLastStage = state.currentStageIndex === STAGES.length - 1;
+  const isLastStage = state.currentStageIndex === stages.length - 1;
   el.btnNextStage.textContent = isLastStage
     ? "Lihat Ringkasan & Refleksi Kelas →"
     : `Lanjut ke Tahap ${state.currentStageIndex + 2} →`;
@@ -810,7 +432,7 @@ function handleSelectChoice(choice) {
 }
 
 function reopenChoicesForCurrentStage() {
-  const stage = STAGES[state.currentStageIndex];
+  const stage = getActiveStages()[state.currentStageIndex];
   el.moodBadge.textContent = stage.stats.moodLabel;
   el.moodBadge.className = `mood-pill ${stage.stats.moodClass}`;
   renderCommentThread(null);
@@ -819,7 +441,8 @@ function reopenChoicesForCurrentStage() {
 }
 
 function goToNextStage() {
-  if (state.currentStageIndex < STAGES.length - 1) {
+  const stages = getActiveStages();
+  if (state.currentStageIndex < stages.length - 1) {
     state.currentStageIndex += 1;
     renderStage();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -829,16 +452,21 @@ function goToNextStage() {
 }
 
 function renderSummary() {
+  const activeCase = getActiveCase();
+  const stages = activeCase.stages;
+
   el.scenarioScreen.classList.add("hidden");
   el.progressWrap.classList.add("hidden");
   el.summaryScreen.classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
 
+  el.summaryCaseLabel.textContent = `Kasus Selesai: ${activeCase.title} • ${stages.length} Titik Keputusan`;
+
   let protectiveCount = 0;
   let passiveCount = 0;
   let harmfulCount = 0;
 
-  STAGES.forEach((stage) => {
+  stages.forEach((stage) => {
     const picked = state.recordedChoices[stage.id];
     if (!picked) return;
     if (picked.key === "bela" || picked.key === "laporkan") protectiveCount += 1;
@@ -846,37 +474,37 @@ function renderSummary() {
     else harmfulCount += 1;
   });
 
-  if (protectiveCount === STAGES.length) {
+  if (protectiveCount === stages.length) {
     el.summaryHeadline.textContent = "Pelindung Ruang Digital yang Sigap! 🛡️";
     el.summarySubtitle.textContent =
-      "Di semua titik kritis, kamu memilih sikap aktif untuk membela korban dan melaporkan perundungan. Sikap seperti ini membantu memutus rantai cyberbullying di kelas.";
-  } else if (protectiveCount >= 2) {
+      `Di semua ${stages.length} titik kritis pada kasus "${activeCase.title}", kamu memilih sikap aktif untuk membela korban dan melaporkan perundungan.`;
+  } else if (protectiveCount >= 3) {
     el.summaryHeadline.textContent = "Sudah Peka, Masih Bisa Lebih Konsisten 💪";
     el.summarySubtitle.textContent =
-      "Kamu beberapa kali mengambil langkah melindungi Rafi. Mari diskusikan bersama kelas apa yang membuat seseorang kadang ragu bertindak di momen lainnya.";
+      `Pada kasus "${activeCase.title}", kamu beberapa kali mengambil langkah melindungi ${activeCase.post.author}. Mari diskusikan bersama kelas apa yang membuat seseorang kadang ragu bertindak di momen lainnya.`;
   } else {
     el.summaryHeadline.textContent = "Saatnya Refleksi Bersama Kelas 🔍";
     el.summarySubtitle.textContent =
-      "Dari simulasi ini kita melihat betapa cepatnya ejekan kecil berubah jadi ancaman serius ketika dibiarkan atau ikut ditertawakan. Yuk, coba ulangi skenario untuk melihat bagaimana sikap aktif mengubah keadaan!";
+      `Dari kasus "${activeCase.title}", kita melihat betapa cepatnya ejekan kecil berubah jadi ancaman serius ketika dibiarkan atau ikut ditertawakan. Yuk, coba ulangi atau pilih kasus lain!`;
   }
 
   el.summaryStats.innerHTML = `
     <div class="stat-card">
-      <div class="stat-value">${protectiveCount}/${STAGES.length}</div>
+      <div class="stat-value">${protectiveCount}/${stages.length}</div>
       <div class="stat-label">Sikap Aktif Melindungi (Bela / Laporkan)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value">${passiveCount}/${STAGES.length}</div>
+      <div class="stat-value">${passiveCount}/${stages.length}</div>
       <div class="stat-label">Sikap Diam (Bystander Pasif)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value">${harmfulCount}/${STAGES.length}</div>
+      <div class="stat-value">${harmfulCount}/${stages.length}</div>
       <div class="stat-label">Ikut Nimbrung (Memperparah)</div>
     </div>
   `;
 
   el.timelineList.innerHTML = "";
-  STAGES.forEach((stage) => {
+  stages.forEach((stage) => {
     const picked = state.recordedChoices[stage.id];
     const meta = ATTITUDE_SUMMARY_META[picked.key];
 
